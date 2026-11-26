@@ -9,7 +9,7 @@ Aplicación web de reservas para barberías con página pública por negocio y p
 
 ## Funcionalidades
 
-- **Reserva pública por negocio:** página en `/[slug]` con flujo de tres pasos: servicio, fecha y hora, datos del cliente.
+- **Página pública por negocio:** portada informativa en `/[slug]` con datos del negocio, horario, servicios y contacto; formulario de reserva en `/[slug]/reservar`.
 - **Disponibilidad real:** horarios por día de la semana, varios bloques de atención por día, días bloqueados y horas ya ocupadas.
 - **Panel de administración:** resumen del día, agenda, cambio de estado, reprogramación y cancelación con motivo.
 - **Ficha de cliente:** datos de contacto, historial de citas e historial de cambios.
@@ -32,7 +32,7 @@ Aplicación web de reservas para barberías con página pública por negocio y p
 
 ```text
 app/
-  [negocio]/              # Página pública y rutas del panel por slug
+  [negocio]/              # Portada, reserva y rutas del panel por slug
   api/                    # Endpoints de citas, servicios, negocio, bloqueos y SSE
 components/               # Componentes de reserva y administración
 lib/                      # Clientes de Supabase, tipos, helpers y hooks
@@ -80,11 +80,12 @@ npm run dev
 
 Con los datos iniciales del esquema:
 
-- Reservas: `http://localhost:3000/barberiapapa`
+- Inicio: `http://localhost:3000/barberiapapa`
+- Reserva: `http://localhost:3000/barberiapapa/reservar`
 - Login de administración: `http://localhost:3000/barberiapapa/admin/login`
 - Panel: `http://localhost:3000/barberiapapa/admin/panel`
 
-La portada `/` muestra el negocio definido en `SLUG` dentro de `app/page.tsx` (actualmente `barberiawady`). Si usas los datos del seed, cámbialo a `barberiapapa` o accede directamente a `/[slug]`.
+La portada `/` muestra la página informativa del negocio definido en `SLUG` dentro de `app/page.tsx` (actualmente `barberiawady`). Si usas los datos del seed, cámbialo a `barberiapapa` o accede directamente a `/[slug]`.
 
 ### 5. Crear usuario administrador
 

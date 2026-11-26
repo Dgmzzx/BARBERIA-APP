@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PaginaReserva, {
-  obtenerNegocioConHorarios,
-} from "@/components/PaginaReserva";
+import PaginaInicio from "@/components/PaginaInicio";
+import { obtenerNegocioConHorarios } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -13,13 +12,15 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!negocio) return {};
 
   return {
-    title: `${negocio.nombre} — Reserva tu cita`,
-    description: negocio.direccion
-      ? `Reserva tu cita en ${negocio.nombre}, ${negocio.direccion}.`
-      : `Reserva tu cita en ${negocio.nombre}.`,
+    title: negocio.nombre,
+    description:
+      negocio.descripcion?.trim() ||
+      (negocio.direccion
+        ? `${negocio.nombre}, ${negocio.direccion}. Reserva tu cita en línea.`
+        : `Conoce ${negocio.nombre} y reserva tu cita en línea.`),
   };
 }
 
-export default function PaginaInicio() {
-  return <PaginaReserva slug={SLUG} />;
+export default function PaginaRaiz() {
+  return <PaginaInicio slug={SLUG} />;
 }

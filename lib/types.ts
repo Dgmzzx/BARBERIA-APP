@@ -2,6 +2,7 @@ export type Negocio = {
   id: string;
   nombre: string;
   slug: string;
+  descripcion?: string | null;
   telefono: string | null;
   direccion: string | null;
   hora_apertura: string;
@@ -29,6 +30,10 @@ export type Horario = {
   apertura: string;
   cierre: string;
   orden: number;
+};
+
+export type NegocioConHorarios = Negocio & {
+  horarios?: Horario[];
 };
 
 export type CitaEstado = "pendiente" | "confirmada" | "en_proceso" | "completada" | "cancelada" | "no_asistio";
