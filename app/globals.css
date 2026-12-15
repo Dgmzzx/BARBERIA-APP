@@ -6,6 +6,9 @@
   --font-display: "Fraunces", serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --canvas: 255 255 255;
+  --carbon: 17 17 17;
+  --signal: 21 145 234;
   color-scheme: dark;
 }
 
@@ -17,9 +20,16 @@
 html {
   scrollbar-width: thin;
   scrollbar-color: #2e2822 transparent;
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 button,
@@ -92,6 +102,33 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Tema claro de la portada. El resto del sistema conserva el tema oscuro
+   hasta completar la migración de la paleta. */
+html:has(.tema-claro) {
+  background-color: #ffffff;
+  color-scheme: light;
+  scrollbar-color: rgb(17 17 17 / 0.35) transparent;
+}
+
+body:has(.tema-claro) {
+  background-color: #ffffff;
+}
+
+.tema-claro {
+  background-color: #ffffff;
+  color: #111111;
+  color-scheme: light;
+}
+
+.tema-claro ::selection {
+  background-color: #1591ea;
+  color: #111111;
+}
+
+.tema-claro :where(a, button, input, textarea, select):focus-visible {
+  outline-color: rgb(21 145 234 / 0.55);
+}
+
 .ambient-glow {
   background: radial-gradient(
     640px 300px at 50% 0%,
@@ -106,6 +143,15 @@ body {
     #c8752c 0 6px,
     #efe7dc 6px 8px,
     #2e2822 8px 15px
+  );
+}
+
+.signal-line {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #1591ea 0 6px,
+    #111111 6px 8px,
+    #ffffff 8px 15px
   );
 }
 

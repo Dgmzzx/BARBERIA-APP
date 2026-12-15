@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { useRouter } from "next/navigation";
 import { crearClienteSupabase } from "@/lib/supabase/client";
 
@@ -24,8 +25,6 @@ export default function LoginForm({
   const [mostrarClave, setMostrarClave] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
-
-  const inicial = negocioNombre?.trim().charAt(0).toUpperCase();
 
   async function iniciarSesion(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,14 +53,7 @@ export default function LoginForm({
   return (
     <div className="w-full max-w-sm">
       <div className="flex flex-col items-center text-center">
-        {inicial && (
-          <span
-            aria-hidden="true"
-            className="flex h-14 w-14 items-center justify-center rounded-2xl border border-brass/25 bg-brass/10 font-display text-2xl text-brass"
-          >
-            {inicial}
-          </span>
-        )}
+        <Logo height={44} chip />
         <h1 className="mt-5 font-display text-[28px] leading-tight text-cream">
           {negocioNombre ?? "Panel de administración"}
         </h1>

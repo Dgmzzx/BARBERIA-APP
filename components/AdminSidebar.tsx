@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { usePathname, useRouter } from "next/navigation";
 import { crearClienteSupabase } from "@/lib/supabase/client";
 
@@ -74,8 +75,6 @@ export default function AdminSidebar({
   const basePath = `/${negocioSlug}/admin/panel`;
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const inicial = negocioNombre.trim().charAt(0).toUpperCase() || "A";
-
   useEffect(() => {
     if (!mobileOpen) return;
     function alPresionarTecla(e: KeyboardEvent) {
@@ -103,12 +102,7 @@ export default function AdminSidebar({
 
   const marca = (
     <div className="flex min-w-0 items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brass/25 bg-brass/10 font-display text-base text-brass"
-      >
-        {inicial}
-      </span>
+      <Logo height={28} chip />
       <span className="truncate font-display text-lg leading-tight text-cream">
         {negocioNombre}
       </span>

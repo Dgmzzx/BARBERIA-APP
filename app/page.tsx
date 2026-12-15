@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import PaginaInicio from "@/components/PaginaInicio";
 import { obtenerNegocioConHorarios } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+  interactiveWidget: "resizes-content",
+};
 
 const SLUG = "barberiawady";
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { crearClienteSupabase } from "@/lib/supabase/client";
+import { generarHoras } from "@/lib/disponibilidad";
 import type { Negocio, Servicio, Horario } from "@/lib/types";
 import { formatearHora12h, obtenerRangosDelDia, normalizarTelefono, sanearTelefonoInput, validarTelefono, validarEmail } from "@/lib/helpers";
 
@@ -626,16 +627,3 @@ export default function BookingForm({
   );
 }
 
-function generarHoras(rangos: { apertura: string; cierre: string }[]): string[] {
-  const horas: string[] = [];
-  for (const { apertura, cierre } of rangos) {
-    let [h, m] = apertura.split(":").map(Number);
-    const [hFin, mFin] = cierre.split(":").map(Number);
-    while (h < hFin || (h === hFin && m < mFin)) {
-      horas.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
-      m += 30;
-      if (m >= 60) { m = 0; h += 1; }
-    }
-  }
-  return horas;
-}

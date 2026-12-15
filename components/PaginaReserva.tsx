@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BookingForm from "@/components/BookingForm";
 import LineaBarberia from "@/components/LineaBarberia";
+import Logo from "@/components/Logo";
 import {
   obtenerNegocioConHorarios,
   obtenerServiciosActivos,
@@ -14,7 +15,6 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
 
   const servicios = await obtenerServiciosActivos(negocio.id);
   const horarios = negocio.horarios ?? [];
-  const inicial = negocio.nombre.trim().charAt(0).toUpperCase() || "B";
 
   return (
     <main className="relative mx-auto min-h-dvh w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
@@ -49,12 +49,7 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
             href={`/${slug}`}
             className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
           >
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brass/25 bg-brass/10 font-display text-base text-brass"
-            >
-              {inicial}
-            </span>
+            <Logo height={28} chip />
             <span className="truncate font-display text-base leading-tight text-cream">
               {negocio.nombre}
             </span>

@@ -11,6 +11,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        canvas: "rgb(var(--canvas) / <alpha-value>)",
+        carbon: "rgb(var(--carbon) / <alpha-value>)",
+        signal: "rgb(var(--signal) / <alpha-value>)",
         ink: "#141110",
         surface: "#1c1917",
         "surface-hover": "#241f1b",

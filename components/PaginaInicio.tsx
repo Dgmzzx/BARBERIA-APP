@@ -1,76 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BarraReservaMovil from "@/components/BarraReservaMovil";
+import HorarioSemanal from "@/components/HorarioSemanal";
 import LineaBarberia from "@/components/LineaBarberia";
-import {
-  formatearHora12h,
-  telefonoInternacional,
-  urlWhatsApp,
-} from "@/lib/helpers";
+import Logo from "@/components/Logo";
+import LiveStatusCard from "@/components/LiveStatusCard";
+import LiveStatusProvider from "@/components/LiveStatusProvider";
+import { construirDias } from "@/lib/disponibilidad";
+import { telefonoInternacional, urlWhatsApp } from "@/lib/helpers";
 import {
   obtenerNegocioConHorarios,
   obtenerServiciosActivos,
 } from "@/lib/supabase/server";
-import type { Horario, NegocioConHorarios } from "@/lib/types";
 
-const DIAS = [
-  { n: 1, label: "Lunes" },
-  { n: 2, label: "Martes" },
-  { n: 3, label: "Miércoles" },
-  { n: 4, label: "Jueves" },
-  { n: 5, label: "Viernes" },
-  { n: 6, label: "Sábado" },
-  { n: 7, label: "Domingo" },
-];
-
-type Rango = {
-  apertura: string;
-  cierre: string;
-};
-
-function formatearRango({ apertura, cierre }: Rango): string {
-  return `${formatearHora12h(apertura.slice(0, 5))} – ${formatearHora12h(cierre.slice(0, 5))}`;
-}
-
-function construirHorario(
-  negocio: NegocioConHorarios,
-  horarios: Horario[],
-): { dia: number; label: string; rangos: Rango[] }[] {
-  if (horarios.length > 0) {
-    return DIAS.map(({ n, label }) => ({
-      dia: n,
-      label,
-      rangos: horarios
-        .filter((horario) => horario.dia_semana === n)
-        .sort((a, b) => a.orden - b.orden)
-        .map((horario) => ({
-          apertura: horario.apertura,
-          cierre: horario.cierre,
-        })),
-    })).filter((fila) => fila.rangos.length > 0);
-  }
-
-  const dias = new Set(negocio.dias_laborales ?? []);
-  const rangos: Rango[] = [];
-
-  if (negocio.hora_apertura && negocio.hora_cierre) {
-    rangos.push({
-      apertura: negocio.hora_apertura,
-      cierre: negocio.hora_cierre,
-    });
-  }
-
-  if (negocio.hora_apertura_2 && negocio.hora_cierre_2) {
-    rangos.push({
-      apertura: negocio.hora_apertura_2,
-      cierre: negocio.hora_cierre_2,
-    });
-  }
-
-  return DIAS.filter(({ n }) => dias.has(n)).map(({ n, label }) => ({
-    dia: n,
-    label,
-    rangos,
-  }));
+function IconoFlecha() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
 }
 
 export default async function PaginaInicio({ slug }: { slug: string }) {
@@ -79,8 +39,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
   if (!negocio) notFound();
 
   const servicios = await obtenerServiciosActivos(negocio.id);
-  const horarios = negocio.horarios ?? [];
-  const filasHorario = construirHorario(negocio, horarios);
+  const dias = construirDias(negocio, negocio.horarios ?? []);
   const descripcion = negocio.descripcion?.trim();
   const direccion = negocio.direccion?.trim();
   const telefono = negocio.telefono?.trim();
@@ -89,234 +48,454 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
     : null;
   const whatsappEnlace =
     telefono && telefonoInternacional(telefono).length >= 10
-      ? urlWhatsApp(
-          telefono,
-          "Hola, quiero información sobre sus servicios.",
-        )
+      ? urlWhatsApp(telefono, "Hola, quiero información sobre sus servicios.")
       : null;
-  const inicial = negocio.nombre.trim().charAt(0).toUpperCase() || "B";
-  const hayHorario = filasHorario.length > 0;
-  const hayContacto = Boolean(direccion || telefono);
+  const mapaEnlace = direccion
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`
+    : null;
+  const hayHorario = dias.length > 0;
+  const hayContacto = Boolean(direccion || telefonoEnlace || whatsappEnlace);
+  const precios = servicios
+    .map((servicio) => Number(servicio.precio))
+    .filter((precio) => Number.isFinite(precio));
+  const precioMin = precios.length > 0 ? Math.min(...precios) : null;
 
   return (
-    <main className="relative mx-auto min-h-dvh w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
-      <div
-        aria-hidden="true"
-        className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[440px]"
-      />
+    <LiveStatusProvider negocioId={negocio.id} dias={dias}>
+      <div className="tema-claro min-h-dvh bg-canvas pb-20 text-carbon sm:pb-0">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-carbon focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
+        >
+          Saltar al contenido
+        </a>
 
-      <div className="relative">
-        <header className="flex items-center justify-between gap-4">
-          <Link
-            href={`/${slug}`}
-            className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brass/25 bg-brass/10 font-display text-lg text-brass"
+        <header className="sticky top-0 z-40 border-b border-carbon/10 bg-canvas">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
+            <Link
+              href={`/${slug}`}
+              className="group flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
-              {inicial}
-            </span>
-            <span className="truncate font-display text-lg leading-tight text-cream">
-              {negocio.nombre}
-            </span>
-          </Link>
+              <Logo height={28} priority />
+              <span className="truncate font-display text-base leading-tight text-carbon sm:text-lg">
+                {negocio.nombre}
+              </span>
+            </Link>
 
-          <Link
-            href={`/${slug}/reservar`}
-            className="hidden min-h-11 shrink-0 items-center justify-center rounded-xl bg-brass px-5 text-sm font-semibold text-ink transition-[filter,transform] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 sm:inline-flex"
-          >
-            Reservar cita
-          </Link>
+            <nav
+              aria-label="Secciones de la página"
+              className="hidden items-center gap-6 md:flex"
+            >
+              <a
+                href="#servicios"
+                className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              >
+                Servicios
+              </a>
+              <a
+                href="#horario"
+                className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              >
+                Horario
+              </a>
+              {hayContacto && (
+                <a
+                  href="#contacto"
+                  className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                >
+                  Contacto
+                </a>
+              )}
+            </nav>
+
+            <Link
+              href={`/${slug}/reservar`}
+              className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-signal px-3.5 text-[13px] font-semibold text-carbon transition-[transform,box-shadow] duration-150 ease-ui hover:shadow-[0_10px_24px_-12px_rgba(21,145,234,0.8)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:min-h-11 sm:px-5 sm:text-sm"
+            >
+              <span className="sm:hidden">Reservar</span>
+              <span className="hidden sm:inline">Reservar cita</span>
+            </Link>
+          </div>
         </header>
 
-        <section className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
-          <div>
-            <LineaBarberia className="w-16" />
+        <main id="contenido">
+          <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:pb-24 lg:pt-20">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
+              <div>
+                <div className="flex items-center gap-3">
+                  <LineaBarberia variant="signal" className="w-10" />
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
+                    Barbería · Reserva en línea
+                  </p>
+                </div>
 
-            <h1 className="mt-5 break-words text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-cream sm:text-5xl lg:text-6xl">
-              {negocio.nombre}
-            </h1>
+                <h1 className="mt-5 break-words text-balance font-display text-5xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-6xl lg:text-7xl">
+                  {negocio.nombre}
+                </h1>
 
-            {descripcion && (
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg">
-                {descripcion}
+                {descripcion && (
+                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-carbon/70">
+                    {descripcion}
+                  </p>
+                )}
+
+                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-carbon/60">
+                  Reserva tu cita en línea, sin llamadas ni esperas. Elige
+                  servicio, fecha y hora en segundos.
+                </p>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Link
+                    href={`/${slug}/reservar`}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-signal px-6 text-[15px] font-semibold text-carbon transition-[transform,box-shadow] duration-150 ease-ui hover:shadow-[0_14px_30px_-14px_rgba(21,145,234,0.9)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                  >
+                    Reservar cita
+                    <IconoFlecha />
+                  </Link>
+
+                  {hayHorario && (
+                    <a
+                      href="#horario"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-carbon/15 px-6 text-[15px] font-medium text-carbon transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                    >
+                      Ver horario
+                    </a>
+                  )}
+                </div>
+
+                <dl className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-carbon/10 pt-6">
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
+                      Servicios
+                    </dt>
+                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
+                      {servicios.length > 0 ? servicios.length : "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
+                      Desde
+                    </dt>
+                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
+                      {precioMin !== null ? `$${precioMin}` : "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
+                      Reserva
+                    </dt>
+                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
+                      En línea
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="relative">
+                <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-carbon/10 bg-carbon lg:block">
+                  <Image
+                    src="/images/hero-barbero.jpg"
+                    alt="Barbero cortando el cabello a un cliente en la barbería"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    className="object-cover grayscale contrast-[1.05]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-carbon/40 via-transparent to-transparent"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-canvas/20 bg-carbon/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-canvas backdrop-blur-sm">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-signal"
+                      aria-hidden="true"
+                    />
+                    En vivo
+                  </span>
+                </div>
+
+                <div className="mt-4 lg:absolute lg:-bottom-6 lg:-left-6 lg:mt-0 lg:w-[min(21rem,calc(100%-2rem))]">
+                  <LiveStatusCard slug={slug} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="servicios"
+            aria-labelledby="servicios-titulo"
+            className="scroll-mt-24 border-t border-carbon/10"
+          >
+            <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <LineaBarberia variant="signal" className="w-10" />
+                  <h2
+                    id="servicios-titulo"
+                    className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
+                  >
+                    Servicios
+                  </h2>
+                </div>
+                <p className="max-w-xs text-sm leading-relaxed text-carbon/60">
+                  Precios y duración aproximada. Elige tu servicio y reserva en
+                  línea.
+                </p>
+              </div>
+
+              {servicios.length > 0 ? (
+                <ol className="mt-10 border-y border-carbon/10">
+                  {servicios.map((servicio, indice) => {
+                    const descripcionServicio = servicio.descripcion?.trim();
+
+                    return (
+                      <li
+                        key={servicio.id}
+                        className="border-b border-carbon/10 last:border-b-0"
+                      >
+                        <Link
+                          href={`/${slug}/reservar`}
+                          className="group grid gap-3 py-6 transition-colors duration-200 ease-ui hover:bg-signal/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-signal sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-5 sm:py-7"
+                        >
+                          <span className="font-mono text-xs tabular-nums text-carbon/60 transition-colors group-hover:text-carbon">
+                            {String(indice + 1).padStart(2, "0")}
+                          </span>
+
+                          <div className="min-w-0">
+                            <div className="flex items-baseline gap-3">
+                              <h3 className="font-display text-2xl leading-snug text-carbon sm:text-[1.7rem]">
+                                {servicio.nombre}
+                              </h3>
+                              <span
+                                aria-hidden="true"
+                                className="hidden flex-1 border-b border-dotted border-carbon/25 sm:block"
+                              />
+                              <span className="font-mono text-base font-medium tabular-nums text-carbon sm:hidden">
+                                ${servicio.precio}
+                              </span>
+                            </div>
+
+                            {descripcionServicio && (
+                              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-carbon/60">
+                                {descripcionServicio}
+                              </p>
+                            )}
+
+                            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-carbon/60">
+                              {servicio.duracion_minutos} min
+                            </p>
+                          </div>
+
+                          <div className="hidden items-center gap-4 sm:flex">
+                            <span className="font-mono text-lg font-medium tabular-nums text-carbon">
+                              ${servicio.precio}
+                            </span>
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-carbon/15 text-carbon transition-[background-color,border-color,color,transform] duration-200 ease-ui group-hover:-translate-y-0.5 group-hover:border-signal group-hover:bg-signal group-hover:text-carbon">
+                              <IconoFlecha />
+                            </span>
+                          </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className="mt-10 rounded-2xl border border-dashed border-carbon/20 px-5 py-8 text-sm leading-relaxed text-carbon/60">
+                  Los servicios se están actualizando.{" "}
+                  {telefono
+                    ? "Llámanos para más información."
+                    : "Vuelve pronto para reservar."}
+                </p>
+              )}
+
+              <div className="mt-10">
+                <Link
+                  href={`/${slug}/reservar`}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-carbon px-6 text-[15px] font-semibold text-canvas transition-colors hover:bg-carbon/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
+                >
+                  Reservar cita
+                  <IconoFlecha />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="horario"
+            aria-labelledby="horario-titulo"
+            className="scroll-mt-24 bg-carbon text-canvas"
+          >
+            <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-24">
+              <div>
+                <LineaBarberia variant="signal" className="w-10" />
+                <h2
+                  id="horario-titulo"
+                  className="mt-4 font-display text-4xl leading-tight text-canvas sm:text-5xl"
+                >
+                  Horario
+                </h2>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-canvas/60">
+                  Consulta los días de atención y reserva en línea. Llega
+                  directo a la silla.
+                </p>
+
+                {hayHorario ? (
+                  <HorarioSemanal dias={dias} />
+                ) : (
+                  <p className="mt-8 rounded-2xl border border-dashed border-canvas/20 px-5 py-6 text-sm leading-relaxed text-canvas/60">
+                    El horario se está actualizando. Reserva en línea para
+                    consultar los cupos disponibles.
+                  </p>
+                )}
+
+                <div className="mt-8">
+                  <Link
+                    href={`/${slug}/reservar`}
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-signal px-6 text-[15px] font-semibold text-carbon transition-[transform,box-shadow] duration-150 ease-ui hover:shadow-[0_14px_30px_-14px_rgba(21,145,234,0.9)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-canvas focus-visible:ring-offset-2 focus-visible:ring-offset-carbon sm:w-auto"
+                  >
+                    Reservar cita
+                    <IconoFlecha />
+                  </Link>
+                </div>
+              </div>
+
+              <section
+                id="contacto"
+                aria-labelledby="contacto-titulo"
+                className="scroll-mt-24"
+              >
+                <LineaBarberia variant="signal" className="w-10" />
+                <h2
+                  id="contacto-titulo"
+                  className="mt-4 font-display text-4xl leading-tight text-canvas sm:text-5xl"
+                >
+                  Contacto
+                </h2>
+
+                {hayContacto ? (
+                  <div className="mt-8 space-y-5">
+                    {direccion && (
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-canvas/50">
+                          Dirección
+                        </p>
+                        <p className="mt-1.5 break-words text-[15px] leading-relaxed text-canvas/80">
+                          {direccion}
+                        </p>
+                      </div>
+                    )}
+
+                    {telefonoEnlace && (
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-canvas/50">
+                          Teléfono
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                          <a
+                            href={telefonoEnlace}
+                            className="inline-flex min-h-10 items-center font-mono text-[15px] tabular-nums text-signal underline-offset-4 transition-colors hover:text-canvas hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
+                          >
+                            {telefono}
+                          </a>
+
+                          {whatsappEnlace && (
+                            <a
+                              href={whatsappEnlace}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-10 items-center rounded-lg border border-canvas/20 px-3 text-[13px] font-medium text-canvas/80 transition-colors hover:border-signal hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
+                            >
+                              WhatsApp
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {mapaEnlace && (
+                      <div>
+                        <a
+                          href={mapaEnlace}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-canvas/20 px-4 text-[13px] font-medium text-canvas/80 transition-colors hover:border-signal hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
+                        >
+                          Cómo llegar
+                          <IconoFlecha />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mt-8">
+                    <p className="max-w-md text-sm leading-relaxed text-canvas/60">
+                      La reserva en línea es la vía más rápida para contactarnos.
+                      Elige tu servicio y horario y te esperamos en la silla.
+                    </p>
+                    <Link
+                      href={`/${slug}/reservar`}
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-signal underline-offset-4 transition-colors hover:text-canvas hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
+                    >
+                      Reservar cita
+                      <IconoFlecha />
+                    </Link>
+                  </div>
+                )}
+
+                <div className="mt-8 overflow-hidden rounded-2xl border border-canvas/10">
+                  <div className="relative aspect-[4/5]">
+                    <Image
+                      src="/images/interior-barberia.jpg"
+                      alt="Interior de la barbería con sillas y espejos"
+                      fill
+                      sizes="(min-width: 1024px) 45vw, 100vw"
+                      className="object-cover grayscale contrast-[1.05]"
+                    />
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+
+        <footer className="border-t border-carbon/10 bg-canvas">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div>
+              <p className="font-display text-xl text-carbon">
+                {negocio.nombre}
               </p>
-            )}
+              <p className="mt-1 text-sm text-carbon/60">
+                {direccion ?? "Reserva tu cita en línea."}
+              </p>
+            </div>
 
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-cream/55">
-              Reserva tu cita en línea, sin llamadas ni esperas. Elige servicio,
-              fecha y hora en segundos.
-            </p>
-
-            <div className="mt-8">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
+              {telefonoEnlace && (
+                <a
+                  href={telefonoEnlace}
+                  className="font-mono tabular-nums text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                >
+                  {telefono}
+                </a>
+              )}
               <Link
                 href={`/${slug}/reservar`}
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brass px-6 text-[15px] font-semibold text-ink transition-[filter,transform] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 sm:w-auto"
+                className="font-medium text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 Reservar cita
               </Link>
-            </div>
-          </div>
-
-          {(hayHorario || hayContacto) && (
-            <aside
-              aria-label="Información del negocio"
-              className="rounded-3xl border border-line bg-surface/50 p-5 sm:p-6"
-            >
-              {hayHorario && (
-                <section aria-labelledby="horario-titulo">
-                  <h2
-                    id="horario-titulo"
-                    className="font-display text-xl text-cream"
-                  >
-                    Horario
-                  </h2>
-                  <dl className="mt-4 space-y-2.5">
-                    {filasHorario.map((fila) => (
-                      <div
-                        key={fila.dia}
-                        className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-baseline gap-3 border-b border-line/60 pb-2.5 last:border-0 last:pb-0"
-                      >
-                        <dt className="text-[13px] text-cream/55">
-                          {fila.label}
-                        </dt>
-                        <dd className="text-right font-mono text-[12px] leading-relaxed tabular-nums text-cream/85">
-                          {fila.rangos.map(formatearRango).join(" · ")}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
-
-              {hayContacto && (
-                <section
-                  aria-labelledby="contacto-titulo"
-                  className={
-                    hayHorario ? "mt-6 border-t border-line/60 pt-5" : ""
-                  }
-                >
-                  <h2
-                    id="contacto-titulo"
-                    className="font-display text-xl text-cream"
-                  >
-                    Contacto
-                  </h2>
-
-                  {direccion && (
-                    <p className="mt-3 break-words text-sm leading-relaxed text-cream/65">
-                      {direccion}
-                    </p>
-                  )}
-
-                  {telefonoEnlace && (
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <a
-                        href={telefonoEnlace}
-                        className="inline-flex min-h-10 items-center font-mono text-[13px] tabular-nums text-brass underline-offset-4 transition-colors hover:text-cream hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-                      >
-                        {telefono}
-                      </a>
-
-                      {whatsappEnlace && (
-                        <a
-                          href={whatsappEnlace}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center rounded-lg border border-line px-3 text-[13px] text-cream/75 transition-colors hover:border-brass/40 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-                        >
-                          WhatsApp
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </section>
-              )}
-            </aside>
-          )}
-        </section>
-
-        <section aria-labelledby="servicios-titulo" className="mt-16 sm:mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <LineaBarberia className="w-12" />
-              <h2
-                id="servicios-titulo"
-                className="mt-4 font-display text-3xl text-cream sm:text-4xl"
+              <Link
+                href={`/${slug}/admin/login`}
+                className="text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
-                Servicios
-              </h2>
+                Acceso del negocio
+              </Link>
             </div>
-            <p className="text-[13px] text-cream/50">
-              Precios y duración aproximada
-            </p>
-          </div>
-
-          {servicios.length > 0 ? (
-            <ul className="mt-6 divide-y divide-line/60 border-y border-line/60">
-              {servicios.map((servicio) => {
-                const descripcionServicio = servicio.descripcion?.trim();
-
-                return (
-                  <li
-                    key={servicio.id}
-                    className="flex items-start justify-between gap-4 py-5"
-                  >
-                    <div className="min-w-0">
-                      <h3 className="break-words text-base font-medium text-cream">
-                        {servicio.nombre}
-                      </h3>
-
-                      {descripcionServicio && (
-                        <p className="mt-1 break-words text-sm leading-relaxed text-cream/55">
-                          {descripcionServicio}
-                        </p>
-                      )}
-
-                      <p className="mt-1.5 text-xs text-cream/45">
-                        ≈ {servicio.duracion_minutos} min
-                      </p>
-                    </div>
-
-                    <span className="shrink-0 font-mono text-[15px] tabular-nums text-brass">
-                      ${servicio.precio}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-6 rounded-2xl border border-dashed border-line px-5 py-8 text-sm text-cream/55">
-              Los servicios se están actualizando.{" "}
-              {telefono
-                ? "Llámanos para más información."
-                : "Vuelve pronto para reservar."}
-            </p>
-          )}
-
-          <div className="mt-8">
-            <Link
-              href={`/${slug}/reservar`}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brass px-6 text-[15px] font-semibold text-ink transition-[filter,transform] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 sm:w-auto"
-            >
-              Reservar cita
-            </Link>
-          </div>
-        </section>
-
-        <footer className="mt-16 border-t border-line/60 pt-6 sm:mt-20">
-          <div className="flex flex-col gap-3 text-sm text-cream/55 sm:flex-row sm:items-center sm:justify-between">
-            <p>{negocio.nombre}</p>
-            <Link
-              href={`/${slug}/reservar`}
-              className="inline-flex min-h-10 items-center text-cream/70 underline-offset-4 transition-colors hover:text-brass hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-            >
-              Reservar cita
-            </Link>
           </div>
         </footer>
+
+        <BarraReservaMovil slug={slug} />
       </div>
-    </main>
+    </LiveStatusProvider>
   );
 }
