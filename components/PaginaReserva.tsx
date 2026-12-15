@@ -8,6 +8,24 @@ import {
   obtenerServiciosActivos,
 } from "@/lib/supabase/server";
 
+function IconoFlechaIzquierda() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  );
+}
+
 export default async function PaginaReserva({ slug }: { slug: string }) {
   const negocio = await obtenerNegocioConHorarios(slug);
 
@@ -17,56 +35,47 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
   const horarios = negocio.horarios ?? [];
 
   return (
-    <main className="relative mx-auto min-h-dvh w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
-      <div
-        aria-hidden="true"
-        className="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-      />
-
-      <div className="relative">
-        <div className="flex items-center justify-between gap-4">
+    <div className="tema-claro min-h-dvh bg-canvas pb-24 text-carbon lg:pb-0">
+      <header className="sticky top-0 z-40 border-b border-carbon/10 bg-canvas">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
           <Link
             href={`/${slug}`}
-            className="-ml-1 inline-flex min-h-11 items-center gap-2 rounded-lg px-1 text-[13px] font-medium text-cream/60 transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="group flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-            Volver al inicio
-          </Link>
-
-          <Link
-            href={`/${slug}`}
-            className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-          >
-            <Logo height={28} chip />
-            <span className="truncate font-display text-base leading-tight text-cream">
+            <Logo height={28} priority />
+            <span className="truncate font-display text-base leading-tight text-carbon sm:text-lg">
               {negocio.nombre}
             </span>
           </Link>
+
+          <Link
+            href={`/${slug}`}
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          >
+            <IconoFlechaIzquierda />
+            <span className="hidden sm:inline">Volver al inicio</span>
+            <span className="sm:hidden">Inicio</span>
+          </Link>
         </div>
+      </header>
 
-        <header className="mt-10 text-center sm:mt-12">
-          <LineaBarberia className="mx-auto w-16" />
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+        <div className="max-w-2xl motion-safe:animate-fade-up">
+          <div className="flex items-center gap-3">
+            <LineaBarberia variant="signal" className="w-10" />
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
+              Reserva en línea
+            </p>
+          </div>
 
-          <h1 className="mt-4 text-balance font-display text-3xl leading-tight text-cream sm:text-4xl">
+          <h1 className="mt-5 text-balance font-display text-4xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-5xl lg:text-6xl">
             Reserva tu cita
           </h1>
 
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-cream/55">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-carbon/60">
             Elige servicio, fecha y hora. Te esperamos en {negocio.nombre}.
           </p>
-        </header>
+        </div>
 
         <div className="mt-8 sm:mt-10">
           <BookingForm
@@ -76,16 +85,21 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
           />
         </div>
 
-        <footer className="mt-12 text-center">
-          <Link
-            href={`/${slug}`}
-            className="inline-flex min-h-10 items-center text-xs text-cream/55 underline-offset-4 transition-colors hover:text-brass hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
-          >
-            Volver al inicio
-          </Link>
-          <p className="mt-2 text-xs text-cream/40">{negocio.nombre}</p>
+        <footer className="mt-12 border-t border-carbon/10 pt-6">
+          <div className="flex flex-col gap-2 text-[13px] text-carbon/60 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              {negocio.nombre}
+              {negocio.direccion ? ` · ${negocio.direccion}` : ""}
+            </p>
+            <Link
+              href={`/${slug}`}
+              className="font-medium text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              Volver al inicio
+            </Link>
+          </div>
         </footer>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

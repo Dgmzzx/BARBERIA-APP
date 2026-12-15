@@ -7,6 +7,7 @@ import LineaBarberia from "@/components/LineaBarberia";
 import Logo from "@/components/Logo";
 import LiveStatusCard from "@/components/LiveStatusCard";
 import LiveStatusProvider from "@/components/LiveStatusProvider";
+import NavSecciones from "@/components/NavSecciones";
 import { construirDias } from "@/lib/disponibilidad";
 import { telefonoInternacional, urlWhatsApp } from "@/lib/helpers";
 import {
@@ -59,6 +60,26 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
     .map((servicio) => Number(servicio.precio))
     .filter((precio) => Number.isFinite(precio));
   const precioMin = precios.length > 0 ? Math.min(...precios) : null;
+  const enlacesNav = [
+    { href: "#servicios", label: "Servicios" },
+    { href: "#como-funciona", label: "Cómo funciona" },
+    { href: "#horario", label: "Horario" },
+    ...(hayContacto ? [{ href: "#contacto", label: "Contacto" }] : []),
+  ];
+  const pasosReserva = [
+    {
+      titulo: "Elige tu servicio",
+      detalle: "Consulta precios y duración, y selecciona el que necesitas.",
+    },
+    {
+      titulo: "Escoge día y hora",
+      detalle: "Mira qué horarios están libres en la agenda y elige el tuyo.",
+    },
+    {
+      titulo: "Llega a la silla",
+      detalle: "Guarda tu comprobante y preséntate a tu cita.",
+    },
+  ];
 
   return (
     <LiveStatusProvider negocioId={negocio.id} dias={dias}>
@@ -82,31 +103,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
               </span>
             </Link>
 
-            <nav
-              aria-label="Secciones de la página"
-              className="hidden items-center gap-6 md:flex"
-            >
-              <a
-                href="#servicios"
-                className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                Servicios
-              </a>
-              <a
-                href="#horario"
-                className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                Horario
-              </a>
-              {hayContacto && (
-                <a
-                  href="#contacto"
-                  className="text-[13px] font-medium text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-                >
-                  Contacto
-                </a>
-              )}
-            </nav>
+            <NavSecciones enlaces={enlacesNav} />
 
             <Link
               href={`/${slug}/reservar`}
@@ -121,7 +118,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
         <main id="contenido">
           <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:pb-24 lg:pt-20">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
-              <div>
+              <div className="motion-safe:animate-fade-up">
                 <div className="flex items-center gap-3">
                   <LineaBarberia variant="signal" className="w-10" />
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
@@ -129,7 +126,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                   </p>
                 </div>
 
-                <h1 className="mt-5 break-words text-balance font-display text-5xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-6xl lg:text-7xl">
+                <h1 className="mt-5 break-words text-balance font-display text-5xl leading-[0.93] tracking-[-0.03em] text-carbon sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
                   {negocio.nombre}
                 </h1>
 
@@ -191,15 +188,15 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 </dl>
               </div>
 
-              <div className="relative">
-                <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-carbon/10 bg-carbon lg:block">
+              <div className="relative motion-safe:animate-fade-up">
+                <div className="group relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-carbon/10 bg-carbon lg:block">
                   <Image
                     src="/images/hero-barbero.jpg"
                     alt="Barbero cortando el cabello a un cliente en la barbería"
                     fill
                     priority
                     sizes="(min-width: 1024px) 45vw, 100vw"
-                    className="object-cover grayscale contrast-[1.05]"
+                    className="object-cover grayscale contrast-[1.05] transition-transform duration-700 ease-ui motion-safe:group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -222,12 +219,67 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
           </section>
 
           <section
+            id="como-funciona"
+            aria-labelledby="como-funciona-titulo"
+            className="scroll-mt-24 border-t border-carbon/10 bg-carbon/[0.025]"
+          >
+            <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+              <div className="reveal flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <LineaBarberia variant="signal" className="w-10" />
+                  <h2
+                    id="como-funciona-titulo"
+                    className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
+                  >
+                    Cómo funciona
+                  </h2>
+                </div>
+                <p className="max-w-xs text-sm leading-relaxed text-carbon/60">
+                  Tres pasos y listo. Sin llamadas ni esperas.
+                </p>
+              </div>
+
+              <ol className="reveal mt-10 grid gap-8 border-t border-carbon/10 pt-8 sm:grid-cols-3 sm:gap-10">
+                {pasosReserva.map((paso, indice) => (
+                  <li key={paso.titulo}>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs tabular-nums text-carbon/60">
+                        {String(indice + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-signal"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl leading-snug text-carbon">
+                      {paso.titulo}
+                    </h3>
+                    <p className="mt-2 max-w-xs text-sm leading-relaxed text-carbon/60">
+                      {paso.detalle}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="reveal mt-10">
+                <Link
+                  href={`/${slug}/reservar`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                >
+                  Reservar cita
+                  <IconoFlecha />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <section
             id="servicios"
             aria-labelledby="servicios-titulo"
             className="scroll-mt-24 border-t border-carbon/10"
           >
             <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-              <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <LineaBarberia variant="signal" className="w-10" />
                   <h2
@@ -244,7 +296,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
               </div>
 
               {servicios.length > 0 ? (
-                <ol className="mt-10 border-y border-carbon/10">
+                <ol className="reveal mt-10 border-y border-carbon/10">
                   {servicios.map((servicio, indice) => {
                     const descripcionServicio = servicio.descripcion?.trim();
 
@@ -326,7 +378,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             className="scroll-mt-24 bg-carbon text-canvas"
           >
             <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-24">
-              <div>
+              <div className="reveal">
                 <LineaBarberia variant="signal" className="w-10" />
                 <h2
                   id="horario-titulo"
@@ -459,37 +511,43 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
         </main>
 
         <footer className="border-t border-carbon/10 bg-canvas">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div>
-              <p className="font-display text-xl text-carbon">
-                {negocio.nombre}
-              </p>
-              <p className="mt-1 text-sm text-carbon/60">
-                {direccion ?? "Reserva tu cita en línea."}
-              </p>
-            </div>
+          <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+            <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
+                  Reserva en línea
+                </p>
+                <p className="mt-3 break-words font-display text-4xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-6xl">
+                  {negocio.nombre}
+                </p>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-carbon/60">
+                  {direccion ?? "Reserva tu cita en línea."}
+                </p>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
-              {telefonoEnlace && (
-                <a
-                  href={telefonoEnlace}
-                  className="font-mono tabular-nums text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
+                {telefonoEnlace && (
+                  <a
+                    href={telefonoEnlace}
+                    className="inline-flex min-h-11 items-center font-mono text-[13px] tabular-nums text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                  >
+                    {telefono}
+                  </a>
+                )}
+                <Link
+                  href={`/${slug}/reservar`}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-carbon px-5 text-sm font-semibold text-canvas transition-colors hover:bg-carbon/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
-                  {telefono}
-                </a>
-              )}
-              <Link
-                href={`/${slug}/reservar`}
-                className="font-medium text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                Reservar cita
-              </Link>
-              <Link
-                href={`/${slug}/admin/login`}
-                className="text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                Acceso del negocio
-              </Link>
+                  Reservar cita
+                  <IconoFlecha />
+                </Link>
+                <Link
+                  href={`/${slug}/admin/login`}
+                  className="inline-flex min-h-11 items-center text-[13px] text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                >
+                  Acceso del negocio
+                </Link>
+              </div>
             </div>
           </div>
         </footer>

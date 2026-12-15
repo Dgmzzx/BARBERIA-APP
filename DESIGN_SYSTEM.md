@@ -28,7 +28,8 @@ rounded:
 ## Estado de la migración
 
 - **Portada (`/` y `/[negocio]`):** migrada a Paper Signal.
-- **Reserva, login y panel:** conservan el tema oscuro anterior hasta la siguiente fase.
+- **Reserva (`/[negocio]/reservar`):** migrada a Paper Signal con franja de próximos días, horarios agrupados por mañana/tarde, validación inline, resumen persistente y confirmación con acciones.
+- **Login y panel (`/[negocio]/admin/*`):** conservan el tema oscuro cálido (tinta/bronce) hasta la siguiente fase.
 - Los tokens nuevos (`canvas`, `carbon`, `signal`) viven junto a los tokens legacy (`ink`, `surface`, `cream`, `brass`, `line`) para que la migración sea incremental y no rompa pantallas existentes.
 
 ## Paleta y regla 60-30-10
