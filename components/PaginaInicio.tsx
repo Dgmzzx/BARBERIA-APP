@@ -140,6 +140,8 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
     "block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-canvas/70";
   const claseValorContacto =
     "mt-0.5 block break-words text-[15px] leading-snug text-canvas transition-colors group-hover:text-signal";
+  const claseEnlaceFooter =
+    "inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-carbon/70 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
   return (
     <LiveStatusProvider negocioId={negocio.id} dias={dias}>
@@ -740,43 +742,106 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
         </main>
 
         <footer className="border-t border-carbon/10 bg-canvas">
-          <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-            <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-              <div className="min-w-0">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+            <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+              <div className="min-w-0 max-w-md">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
                   Reserva en línea
                 </p>
-                <p className="mt-3 break-words font-display text-4xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-6xl">
+                <p className="mt-3 break-words font-display text-4xl leading-[0.95] tracking-[-0.02em] text-carbon sm:text-5xl">
                   {negocio.nombre}
                 </p>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-carbon/60">
-                  {direccion || "Reserva tu cita en línea."}
+                <p className="mt-4 text-sm leading-relaxed text-carbon/70">
+                  {nombreBarbero
+                    ? `Atendido por ${nombreBarbero}.`
+                    : "Reserva tu cita en línea."}
                 </p>
+                {direccion && (
+                  <p className="mt-1 text-sm leading-relaxed text-carbon/60">
+                    {direccion}
+                  </p>
+                )}
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
-                {telefonoEnlace && (
-                  <a
-                    href={telefonoEnlace}
-                    className="inline-flex min-h-11 items-center font-mono text-[13px] tabular-nums text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-                  >
-                    {telefono}
-                  </a>
+              <div className="flex flex-col gap-6 lg:items-end">
+                {(whatsappEnlace ||
+                  telefonoEnlace ||
+                  instagramUrl ||
+                  googleMapsUrl) && (
+                  <nav aria-label="Contacto y redes">
+                    <ul className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-1 lg:max-w-md lg:justify-end">
+                      {whatsappEnlace && (
+                        <li>
+                          <a
+                            href={whatsappEnlace}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Escribir por WhatsApp"
+                            className={claseEnlaceFooter}
+                          >
+                            <IconoWhatsApp className="h-4 w-4 shrink-0 text-signal" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </li>
+                      )}
+                      {telefonoEnlace && (
+                        <li>
+                          <a
+                            href={telefonoEnlace}
+                            aria-label={`Llamar al ${telefono}`}
+                            className={claseEnlaceFooter}
+                          >
+                            <IconoTelefono className="h-4 w-4 shrink-0 text-signal" />
+                            <span className="font-mono tabular-nums">
+                              {telefono}
+                            </span>
+                          </a>
+                        </li>
+                      )}
+                      {instagramUrl && (
+                        <li>
+                          <a
+                            href={instagramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={claseEnlaceFooter}
+                          >
+                            <IconoInstagram className="h-4 w-4 shrink-0 text-signal" />
+                            <span>{instagramUsuario ?? "Instagram"}</span>
+                          </a>
+                        </li>
+                      )}
+                      {googleMapsUrl && (
+                        <li>
+                          <a
+                            href={googleMapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={claseEnlaceFooter}
+                          >
+                            <IconoUbicacion className="h-4 w-4 shrink-0 text-signal" />
+                            <span>Ver ubicación en Google Maps</span>
+                          </a>
+                        </li>
+                      )}
+                    </ul>
+                  </nav>
                 )}
+
                 <Link
                   href={`/${slug}/reservar`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-carbon px-5 text-sm font-semibold text-canvas transition-colors hover:bg-carbon/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-carbon px-5 text-sm font-semibold text-canvas transition-colors hover:bg-carbon/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto"
                 >
                   Reservar cita
                   <IconoFlecha />
                 </Link>
-                <Link
-                  href={`/${slug}/admin/login`}
-                  className="inline-flex min-h-11 items-center text-[13px] text-carbon/60 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-                >
-                  Acceso del negocio
-                </Link>
               </div>
+            </div>
+
+            <div className="mt-10 border-t border-carbon/10 pt-6">
+              <p className="text-[13px] text-carbon/60">
+                © {new Date().getFullYear()} {negocio.nombre}
+              </p>
             </div>
           </div>
         </footer>
