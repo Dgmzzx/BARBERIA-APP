@@ -33,13 +33,13 @@ const DIAS: { n: number; label: string }[] = [
 ];
 
 const claseCampo =
-  "w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-cream caret-brass outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-ui placeholder:text-white/50 focus:border-brass/60 focus:bg-white/[0.08] focus:ring-2 focus:ring-brass/20";
+  "w-full rounded-xl border border-carbon/15 bg-canvas px-4 py-3 text-sm text-carbon caret-signal outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-ui placeholder:text-carbon/60 focus:border-signal focus:ring-2 focus:ring-signal/25";
 
 const claseEtiqueta =
-  "block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55";
+  "block text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60";
 
 const claseIconoEliminar =
-  "touch-target flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-red-300 active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/40";
+  "touch-target flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-carbon/55 transition-colors hover:bg-red-500/[0.06] hover:text-red-700 active:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/30";
 
 function horariosIniciales(negocio: Negocio): HorarioEdit[] {
   const h = (negocio as any).horarios as Horario[] | undefined;
@@ -199,17 +199,17 @@ export default function AdminConfigForm({
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="font-display text-2xl leading-tight text-cream md:text-3xl">
+        <h1 className="font-display text-2xl leading-tight text-carbon md:text-3xl">
           Configuración
         </h1>
-        <p className="mt-1.5 text-sm text-cream/55">
+        <p className="mt-1.5 text-sm text-carbon/60">
           Horarios y bloqueos del negocio
         </p>
       </header>
 
-      <section className="rounded-2xl border border-line bg-surface/40 p-5 sm:p-6">
-        <h2 className="font-display text-lg text-cream">Horarios</h2>
-        <p className="mt-1 text-sm text-cream/55">
+      <section className="rounded-2xl border border-carbon/10 bg-canvas p-5 sm:p-6">
+        <h2 className="font-display text-lg text-carbon">Horarios</h2>
+        <p className="mt-1 text-sm text-carbon/60">
           Activa los días que trabajas y ajusta sus bloques de horario.
         </p>
 
@@ -228,7 +228,7 @@ export default function AdminConfigForm({
               <div
                 key={n}
                 className={`rounded-xl transition-colors ${
-                  expandido ? "bg-ink/70" : "hover:bg-ink/40"
+                  expandido ? "bg-carbon/[0.03]" : "hover:bg-carbon/[0.02]"
                 }`}
               >
                 <div className="flex items-center gap-2 pr-2.5">
@@ -236,7 +236,7 @@ export default function AdminConfigForm({
                     type="button"
                     onClick={() => setDiaExpandido(expandido ? null : n)}
                     aria-expanded={expandido}
-                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
                   >
                     <svg
                       width="14"
@@ -248,7 +248,7 @@ export default function AdminConfigForm({
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
-                      className={`shrink-0 text-cream/55 transition-transform duration-150 ease-ui ${
+                      className={`shrink-0 text-carbon/55 transition-transform duration-150 ease-ui ${
                         expandido ? "rotate-90" : ""
                       }`}
                     >
@@ -256,12 +256,12 @@ export default function AdminConfigForm({
                     </svg>
                     <span
                       className={`w-24 shrink-0 text-sm font-medium ${
-                        activo ? "text-cream" : "text-cream/55"
+                        activo ? "text-carbon" : "text-carbon/60"
                       }`}
                     >
                       {label}
                     </span>
-                    <span className="hidden min-w-0 flex-1 truncate font-mono text-[11px] tabular-nums text-cream/55 sm:block">
+                    <span className="hidden min-w-0 flex-1 truncate font-mono text-[11px] tabular-nums text-carbon/60 sm:block">
                       {activo ? resumen : "Cerrado"}
                     </span>
                   </button>
@@ -278,14 +278,14 @@ export default function AdminConfigForm({
                   <div className="space-y-2 px-3 pb-3 pl-3 sm:pl-10">
                     {bloques.map((bloque) => (
                       <div key={bloque.orden} className="flex flex-wrap items-center gap-2">
-                        <div className="flex items-center gap-2 rounded-lg border border-line bg-ink/60 px-3 py-1.5">
+                        <div className="flex items-center gap-2 rounded-lg border border-carbon/15 bg-canvas px-3 py-1.5">
                           <SelectorHora
                             value={bloque.apertura}
                             onChange={(v) =>
                               actualizarBloque(n, bloque.orden, "apertura", v)
                             }
                           />
-                          <span className="font-mono text-xs text-cream/30">
+                          <span className="font-mono text-xs text-carbon/40">
                             –
                           </span>
                           <SelectorHora
@@ -324,7 +324,7 @@ export default function AdminConfigForm({
                     <button
                       type="button"
                       onClick={() => agregarBloque(n)}
-                      className="rounded-lg border border-dashed border-line px-3 py-2 text-xs text-cream/55 transition-colors hover:border-brass/40 hover:text-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+                      className="rounded-lg border border-dashed border-carbon/20 px-3 py-2 text-xs text-carbon/60 transition-colors hover:border-signal/60 hover:bg-signal/[0.04] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
                     >
                       + Añadir bloque
                     </button>
@@ -336,28 +336,28 @@ export default function AdminConfigForm({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-line bg-surface/40 p-5 sm:p-6">
-        <h2 className="font-display text-lg text-cream">Días bloqueados</h2>
-        <p className="mt-1 text-sm text-cream/55">
+      <section className="rounded-2xl border border-carbon/10 bg-canvas p-5 sm:p-6">
+        <h2 className="font-display text-lg text-carbon">Días bloqueados</h2>
+        <p className="mt-1 text-sm text-carbon/60">
           Los días bloqueados no aparecen disponibles para reservar.
         </p>
 
         <div className="mt-5">
           {bloqueos.length === 0 ? (
-            <p className="text-sm text-cream/55">No hay días bloqueados.</p>
+            <p className="text-sm text-carbon/60">No hay días bloqueados.</p>
           ) : (
             <div className="space-y-2">
               {bloqueos.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-ink/40 px-4 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-carbon/10 bg-carbon/[0.02] px-4 py-2.5"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="font-mono text-[13px] tabular-nums text-cream">
+                    <span className="font-mono text-[13px] tabular-nums text-carbon">
                       {b.fecha}
                     </span>
                     {b.motivo && (
-                      <span className="truncate text-xs text-cream/55">
+                      <span className="truncate text-xs text-carbon/60">
                         {b.motivo}
                       </span>
                     )}
@@ -423,7 +423,7 @@ export default function AdminConfigForm({
             type="button"
             onClick={agregarBloqueo}
             disabled={!nuevoBloqueoFecha || creandoBloqueo}
-            className="rounded-xl bg-brass px-5 py-3 text-sm font-semibold text-ink transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl bg-signal px-5 py-3 text-sm font-semibold text-carbon transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:shadow-[0_12px_26px_-16px_rgba(21,145,234,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {creandoBloqueo ? "Bloqueando…" : "Bloquear"}
           </button>
@@ -434,7 +434,7 @@ export default function AdminConfigForm({
         <button
           onClick={guardarConfig}
           disabled={guardando}
-          className="inline-flex items-center gap-2 rounded-xl bg-brass px-6 py-3 text-sm font-semibold text-ink transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl bg-signal px-6 py-3 text-sm font-semibold text-carbon transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:shadow-[0_12px_26px_-16px_rgba(21,145,234,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
         >
           <svg
             width="15"
@@ -452,12 +452,16 @@ export default function AdminConfigForm({
           {guardando ? "Guardando…" : "Guardar horario"}
         </button>
         {exito && (
-          <p role="status" className="text-[13px] text-brass">
+          <p
+            role="status"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-carbon"
+          >
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
             {exito}
           </p>
         )}
         {error && (
-          <p role="alert" className="text-[13px] text-red-300">
+          <p role="alert" className="text-[13px] text-red-700">
             {error}
           </p>
         )}
@@ -490,30 +494,30 @@ function SelectorHora({
         value={h12}
         onChange={(e) => actualizar({ h12: Number(e.target.value) })}
         aria-label="Hora"
-        className="w-8 cursor-pointer appearance-none bg-transparent py-1 text-center font-mono text-sm tabular-nums text-cream outline-none"
+        className="w-8 cursor-pointer appearance-none bg-transparent py-1 text-center font-mono text-sm tabular-nums text-carbon outline-none"
       >
         {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
-          <option key={h} value={h} className="bg-ink">{h}</option>
+          <option key={h} value={h} className="bg-canvas">{h}</option>
         ))}
       </select>
-      <span className="font-mono text-xs text-cream/30">:</span>
+      <span className="font-mono text-xs text-carbon/40">:</span>
       <select
         value={min}
         onChange={(e) => actualizar({ min: e.target.value })}
         aria-label="Minutos"
-        className="w-8 cursor-pointer appearance-none bg-transparent py-1 text-center font-mono text-sm tabular-nums text-cream outline-none"
+        className="w-8 cursor-pointer appearance-none bg-transparent py-1 text-center font-mono text-sm tabular-nums text-carbon outline-none"
       >
-        <option value="00" className="bg-ink">00</option>
-        <option value="30" className="bg-ink">30</option>
+        <option value="00" className="bg-canvas">00</option>
+        <option value="30" className="bg-canvas">30</option>
       </select>
-      <div className="ml-1 flex overflow-hidden rounded-md border border-line sm:ml-1.5">
+      <div className="ml-1 flex overflow-hidden rounded-md border border-carbon/15 sm:ml-1.5">
         <button
           type="button"
           onClick={() => actualizar({ periodo: "AM" })}
           className={`px-1.5 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors sm:px-1.5 sm:text-[9px] ${
             periodo === "AM"
-              ? "bg-brass font-semibold text-ink"
-              : "text-cream/55 hover:text-cream/80"
+              ? "bg-signal font-semibold text-carbon"
+              : "text-carbon/60 hover:text-carbon"
           }`}
         >
           AM
@@ -523,8 +527,8 @@ function SelectorHora({
           onClick={() => actualizar({ periodo: "PM" })}
           className={`px-1.5 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors sm:px-1.5 sm:text-[9px] ${
             periodo === "PM"
-              ? "bg-brass font-semibold text-ink"
-              : "text-cream/55 hover:text-cream/80"
+              ? "bg-signal font-semibold text-carbon"
+              : "text-carbon/60 hover:text-carbon"
           }`}
         >
           PM

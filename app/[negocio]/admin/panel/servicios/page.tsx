@@ -20,10 +20,10 @@ export default async function PaginaServicios({
   return (
     <div>
       <header>
-        <h1 className="font-display text-2xl leading-tight text-cream md:text-3xl">
+        <h1 className="font-display text-2xl leading-tight text-carbon md:text-3xl">
           Servicios
         </h1>
-        <p className="mt-1.5 text-sm text-cream/55">
+        <p className="mt-1.5 text-sm text-carbon/60">
           Lo que tus clientes ven y reservan en la página pública.
         </p>
       </header>

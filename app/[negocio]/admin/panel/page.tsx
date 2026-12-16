@@ -44,10 +44,10 @@ export default async function PanelAdmin({
   return (
     <div>
       <header>
-        <h1 className="font-display text-2xl leading-tight text-cream md:text-3xl">
+        <h1 className="font-display text-2xl leading-tight text-carbon md:text-3xl">
           {hoyFormateado}
         </h1>
-        <p className="mt-1.5 text-sm text-cream/55">
+        <p className="mt-1.5 text-sm text-carbon/60">
           {citasHoyCount === 0
             ? "Sin citas agendadas para hoy"
             : citasHoyCount === 1
@@ -58,41 +58,41 @@ export default async function PanelAdmin({
 
       <section
         aria-label="Resumen del día"
-        className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface/50"
+        className="mt-6 overflow-hidden rounded-2xl border border-carbon/10 bg-canvas"
       >
-        <dl className="grid grid-cols-1 divide-y divide-line/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="grid grid-cols-1 divide-y divide-carbon/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:block sm:px-6 sm:py-5">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55">
+            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60">
               Citas hoy
             </dt>
-            <dd className="font-display text-2xl tabular-nums text-cream sm:mt-1.5 sm:text-3xl">
+            <dd className="font-display text-2xl tabular-nums text-carbon sm:mt-1.5 sm:text-3xl">
               {citasHoyCount}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:block sm:px-6 sm:py-5">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55">
+            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60">
               Pendientes
             </dt>
             <dd
               className={`font-display text-2xl tabular-nums sm:mt-1.5 sm:text-3xl ${
-                pendientesCount > 0 ? "text-brass" : "text-cream/40"
+                pendientesCount > 0 ? "text-signal" : "text-carbon/40"
               }`}
             >
               {pendientesCount}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:block sm:px-6 sm:py-5">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55">
+            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60">
               Completadas
             </dt>
-            <dd className="font-display text-2xl tabular-nums text-cream sm:mt-1.5 sm:text-3xl">
+            <dd className="font-display text-2xl tabular-nums text-carbon sm:mt-1.5 sm:text-3xl">
               {completadasHoy}
             </dd>
           </div>
         </dl>
       </section>
 
-      <h2 className="mb-4 mt-10 font-display text-xl text-cream">
+      <h2 className="mb-4 mt-10 font-display text-xl text-carbon">
         Agenda de hoy
       </h2>
       <PanelCitas

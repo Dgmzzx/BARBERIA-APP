@@ -14,7 +14,7 @@ export default async function PanelLayout({
   if (!negocio) notFound();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ink lg:h-dvh lg:flex-row lg:overflow-hidden">
+    <div className="flex min-h-dvh flex-col bg-carbon/[0.025] text-carbon lg:h-dvh lg:flex-row lg:overflow-hidden">
       <AdminSidebar
         negocioSlug={params.negocio}
         negocioNombre={negocio?.nombre ?? "Admin"}

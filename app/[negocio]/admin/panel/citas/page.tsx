@@ -29,10 +29,10 @@ export default async function PaginaCitas({
   return (
     <div>
       <header>
-        <h1 className="font-display text-2xl leading-tight text-cream md:text-3xl">
+        <h1 className="font-display text-2xl leading-tight text-carbon md:text-3xl">
           Citas
         </h1>
-        <p className="mt-1.5 text-sm text-cream/55">
+        <p className="mt-1.5 text-sm text-carbon/60">
           {total === 1 ? "1 cita en total" : `${total} citas en total`}
         </p>
       </header>

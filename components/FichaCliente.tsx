@@ -26,10 +26,10 @@ type CitaConServicio = {
 };
 
 const claseSeccion =
-  "text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55";
+  "text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60";
 
 const claseAccion =
-  "inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs text-cream/70 transition-colors hover:border-cream/25 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40";
+  "inline-flex items-center gap-1.5 rounded-lg border border-carbon/15 px-3 py-2 text-xs text-carbon/75 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30";
 
 export default function FichaCliente({
   cita,
@@ -94,19 +94,19 @@ export default function FichaCliente({
       aria-modal="true"
       aria-labelledby="ficha-titulo"
     >
-      <div className="fixed inset-0 bg-ink/70" onClick={onClose} aria-hidden="true" />
-      <div className="relative flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-32px_rgba(0,0,0,0.9)] motion-safe:animate-fade-up">
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line/60 px-5 py-4 sm:px-6">
+      <div className="fixed inset-0 bg-carbon/40" onClick={onClose} aria-hidden="true" />
+      <div className="relative flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-carbon/10 bg-canvas shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)] motion-safe:animate-fade-up">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-carbon/10 px-5 py-4 sm:px-6">
           <h2
             id="ficha-titulo"
-            className="truncate font-display text-xl text-cream"
+            className="truncate font-display text-xl text-carbon"
           >
             {cita.nombre_cliente}
           </h2>
           <button
             onClick={onClose}
             aria-label="Cerrar ficha"
-            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-carbon/55 transition-colors hover:bg-carbon/[0.05] hover:text-carbon active:bg-carbon/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <svg
               width="18"
@@ -128,26 +128,26 @@ export default function FichaCliente({
           <section>
             <h3 className={claseSeccion}>Datos del cliente</h3>
             <dl className="mt-3 grid grid-cols-[84px_1fr] gap-x-3 gap-y-2 text-sm">
-              <dt className="text-cream/55">Nombre</dt>
-              <dd className="min-w-0 break-words text-cream">
+              <dt className="text-carbon/60">Nombre</dt>
+              <dd className="min-w-0 break-words text-carbon">
                 {cita.nombre_cliente}
               </dd>
-              <dt className="text-cream/55">Teléfono</dt>
-              <dd className="font-mono text-[13px] tabular-nums text-cream">
+              <dt className="text-carbon/60">Teléfono</dt>
+              <dd className="font-mono text-[13px] tabular-nums text-carbon">
                 {cita.telefono_cliente}
               </dd>
               {cita.correo_cliente && (
                 <>
-                  <dt className="text-cream/55">Correo</dt>
-                  <dd className="min-w-0 break-words text-cream">
+                  <dt className="text-carbon/60">Correo</dt>
+                  <dd className="min-w-0 break-words text-carbon">
                     {cita.correo_cliente}
                   </dd>
                 </>
               )}
               {cita.notas_cliente && (
                 <>
-                  <dt className="text-cream/55">Notas</dt>
-                  <dd className="min-w-0 break-words leading-relaxed text-cream/85">
+                  <dt className="text-carbon/60">Notas</dt>
+                  <dd className="min-w-0 break-words leading-relaxed text-carbon/85">
                     {cita.notas_cliente}
                   </dd>
                 </>
@@ -161,7 +161,7 @@ export default function FichaCliente({
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   onClick={() => abrirWhatsApp(cita.telefono_cliente)}
-                  className={`${claseAccion} hover:border-green-400/40 hover:text-green-400`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-carbon/15 px-3 py-2 text-xs text-carbon/75 transition-colors hover:border-green-600/40 hover:bg-green-600/[0.04] hover:text-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600/30"
                 >
                   <svg
                     width="14"
@@ -203,9 +203,9 @@ export default function FichaCliente({
 
           <section>
             <h3 className={claseSeccion}>Cita actual</h3>
-            <div className="mt-3 rounded-xl border border-line/70 bg-ink/50 p-4">
+            <div className="mt-3 rounded-xl border border-carbon/10 bg-carbon/[0.025] p-4">
               <div className="flex items-start justify-between gap-3">
-                <p className="break-words font-display text-base text-cream">
+                <p className="break-words font-display text-base text-carbon">
                   {cita.servicios?.nombre ?? "Sin servicio"}
                 </p>
                 <span
@@ -214,7 +214,7 @@ export default function FichaCliente({
                   {etiquetaEstado(cita.estado)}
                 </span>
               </div>
-              <p className="mt-1 text-[13px] text-cream/55">
+              <p className="mt-1 text-[13px] text-carbon/60">
                 {formatearFechaLarga(cita.fecha)} ·{" "}
                 <span className="font-mono tabular-nums">
                   {formatearHora12h(cita.hora)}
@@ -227,25 +227,25 @@ export default function FichaCliente({
             <h3 className={claseSeccion}>Historial de cambios</h3>
             <div className="mt-3">
               {cargandoCambios ? (
-                <p className="text-sm text-cream/55">Cargando…</p>
+                <p className="text-sm text-carbon/60">Cargando…</p>
               ) : cambios.length === 0 ? (
-                <p className="text-sm text-cream/55">Sin cambios registrados.</p>
+                <p className="text-sm text-carbon/60">Sin cambios registrados.</p>
               ) : (
                 <div className="space-y-2">
                   {cambios.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-line/70 px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-carbon/10 px-3.5 py-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm text-cream">
+                        <p className="text-sm text-carbon">
                           {c.tipo_cambio === "estado"
                             ? "Cambio de estado"
                             : c.tipo_cambio === "reprogramacion"
                               ? "Reprogramación"
                               : "Cancelación"}
                         </p>
-                        <p className="mt-0.5 font-mono text-[11px] tabular-nums text-cream/55">
+                        <p className="mt-0.5 font-mono text-[11px] tabular-nums text-carbon/60">
                           {new Date(c.creado_en).toLocaleDateString("es-MX", {
                             day: "numeric",
                             month: "short",
@@ -270,21 +270,21 @@ export default function FichaCliente({
             <h3 className={claseSeccion}>Historial de citas</h3>
             <div className="mt-3">
               {cargando ? (
-                <p className="text-sm text-cream/55">Cargando historial…</p>
+                <p className="text-sm text-carbon/60">Cargando historial…</p>
               ) : historial.length === 0 ? (
-                <p className="text-sm text-cream/55">Sin citas anteriores.</p>
+                <p className="text-sm text-carbon/60">Sin citas anteriores.</p>
               ) : (
                 <div className="space-y-2">
                   {historial.map((h) => (
                     <div
                       key={h.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-line/70 px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-carbon/10 px-3.5 py-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm text-cream">
+                        <p className="truncate text-sm text-carbon">
                           {h.servicios?.nombre ?? "Sin servicio"}
                         </p>
-                        <p className="mt-0.5 text-[13px] text-cream/55">
+                        <p className="mt-0.5 text-[13px] text-carbon/60">
                           {formatearFechaLarga(h.fecha)} ·{" "}
                           <span className="font-mono text-xs tabular-nums">
                             {formatearHora12h(h.hora)}

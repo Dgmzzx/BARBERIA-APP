@@ -11,7 +11,7 @@ import {
 import type { Horario } from "@/lib/types";
 
 const claseEtiqueta =
-  "block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55";
+  "block text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60";
 
 export default function ReprogramarCitaModal({
   cita,
@@ -111,19 +111,19 @@ export default function ReprogramarCitaModal({
       aria-modal="true"
       aria-labelledby="reprogramar-titulo"
     >
-      <div className="fixed inset-0 bg-ink/70" onClick={onClose} aria-hidden="true" />
-      <div className="relative flex max-h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-32px_rgba(0,0,0,0.9)] motion-safe:animate-fade-up">
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line/60 px-5 py-4">
+      <div className="fixed inset-0 bg-carbon/40" onClick={onClose} aria-hidden="true" />
+      <div className="relative flex max-h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-carbon/10 bg-canvas shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)] motion-safe:animate-fade-up">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-carbon/10 px-5 py-4">
           <h2
             id="reprogramar-titulo"
-            className="font-display text-lg text-cream"
+            className="font-display text-lg text-carbon"
           >
             Reprogramar cita
           </h2>
           <button
             onClick={onClose}
             aria-label="Cerrar"
-            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-carbon/55 transition-colors hover:bg-carbon/[0.05] hover:text-carbon active:bg-carbon/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <svg
               width="18"
@@ -142,14 +142,14 @@ export default function ReprogramarCitaModal({
         </header>
 
         <div className="space-y-5 overflow-y-auto overscroll-contain px-5 py-5">
-          <div className="rounded-xl border border-line/70 bg-ink/50 p-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55">
+          <div className="rounded-xl border border-carbon/10 bg-carbon/[0.025] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60">
               Cita actual
             </p>
-            <p className="mt-1.5 break-words text-sm text-cream">
+            <p className="mt-1.5 break-words text-sm text-carbon">
               {cita.servicios?.nombre ?? "Sin servicio"}
             </p>
-            <p className="mt-0.5 text-[13px] text-cream/55">
+            <p className="mt-0.5 text-[13px] text-carbon/60">
               {formatearFechaLarga(cita.fecha)} ·{" "}
               <span className="font-mono tabular-nums">
                 {formatearHora12h(cita.hora)}
@@ -167,23 +167,23 @@ export default function ReprogramarCitaModal({
               value={nuevaFecha}
               min={hoy}
               onChange={(e) => alElegirFecha(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-cream caret-brass outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-ui focus:border-brass/60 focus:bg-white/[0.08] focus:ring-2 focus:ring-brass/20"
+              className="mt-2 w-full rounded-xl border border-carbon/15 bg-canvas px-4 py-3 text-sm text-carbon caret-signal outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-ui focus:border-signal focus:ring-2 focus:ring-signal/25"
             />
             {fechaInvalida && (
-              <p role="alert" className="mt-2 text-[13px] text-red-300">
+              <p role="alert" className="mt-2 text-[13px] text-red-700">
                 {fechaInvalida}
               </p>
             )}
           </div>
 
           {cargandoHoras && (
-            <p className="text-[13px] text-cream/55">
+            <p className="text-[13px] text-carbon/60">
               Buscando horarios disponibles…
             </p>
           )}
 
           {!cargandoHoras && !fechaInvalida && nuevaFecha && horasDisponibles.length === 0 && (
-            <p className="text-[13px] text-cream/55">
+            <p className="text-[13px] text-carbon/60">
               No hay horarios disponibles ese día. Elige otra fecha.
             </p>
           )}
@@ -196,10 +196,10 @@ export default function ReprogramarCitaModal({
                   <button
                     key={h}
                     onClick={() => setNuevaHora(h)}
-                    className={`rounded-lg border py-3 font-mono text-[13px] tabular-nums transition-colors duration-150 ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40 ${
+                    className={`rounded-lg border py-3 font-mono text-[13px] tabular-nums transition-colors duration-150 ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30 ${
                       nuevaHora === h
-                        ? "border-brass bg-brass font-semibold text-ink"
-                        : "border-line text-cream/70 hover:border-brass/40 hover:text-cream"
+                        ? "border-signal bg-signal font-semibold text-carbon shadow-[0_10px_22px_-14px_rgba(21,145,234,0.9)]"
+                        : "border-carbon/15 text-carbon/75 hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon"
                     }`}
                   >
                     {formatearHora12h(h)}
@@ -211,11 +211,11 @@ export default function ReprogramarCitaModal({
 
         </div>
 
-        <div className="flex shrink-0 gap-2 border-t border-line/60 px-5 py-4">
+        <div className="flex shrink-0 gap-2 border-t border-carbon/10 px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-line px-4 py-3 text-sm text-cream/70 transition-colors hover:border-cream/25 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="flex-1 rounded-xl border border-carbon/15 px-4 py-3 text-sm text-carbon/75 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             Cancelar
           </button>
@@ -223,7 +223,7 @@ export default function ReprogramarCitaModal({
             type="button"
             onClick={() => onConfirm(nuevaFecha, nuevaHora)}
             disabled={!nuevaFecha || !nuevaHora}
-            className="flex-1 rounded-xl bg-brass px-4 py-3 text-sm font-semibold text-ink transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex-1 rounded-xl bg-signal px-4 py-3 text-sm font-semibold text-carbon transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:shadow-[0_12px_26px_-16px_rgba(21,145,234,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             Reprogramar
           </button>

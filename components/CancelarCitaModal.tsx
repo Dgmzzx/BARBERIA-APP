@@ -48,19 +48,19 @@ export default function CancelarCitaModal({
       aria-modal="true"
       aria-labelledby="cancelar-titulo"
     >
-      <div className="fixed inset-0 bg-ink/70" onClick={onClose} aria-hidden="true" />
-      <div className="relative flex max-h-[85dvh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-32px_rgba(0,0,0,0.9)] motion-safe:animate-fade-up">
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line/60 px-5 py-4">
+      <div className="fixed inset-0 bg-carbon/40" onClick={onClose} aria-hidden="true" />
+      <div className="relative flex max-h-[85dvh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-carbon/10 bg-canvas shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)] motion-safe:animate-fade-up">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-carbon/10 px-5 py-4">
           <h2
             id="cancelar-titulo"
-            className="font-display text-lg text-cream"
+            className="font-display text-lg text-carbon"
           >
             Cancelar cita
           </h2>
           <button
             onClick={onClose}
             aria-label="Cerrar"
-            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-carbon/55 transition-colors hover:bg-carbon/[0.05] hover:text-carbon active:bg-carbon/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <svg
               width="18"
@@ -79,7 +79,7 @@ export default function CancelarCitaModal({
         </header>
 
         <div className="space-y-4 overflow-y-auto overscroll-contain px-5 py-5">
-          <p className="text-sm text-cream/55">
+          <p className="text-sm text-carbon/60">
             Selecciona el motivo de cancelación:
           </p>
 
@@ -89,8 +89,8 @@ export default function CancelarCitaModal({
                 key={motivo}
                 className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${
                   motivoSeleccionado === motivo
-                    ? "border-red-400/50 bg-red-400/10"
-                    : "border-line hover:border-cream/25"
+                    ? "border-red-500/50 bg-red-500/[0.06]"
+                    : "border-carbon/15 hover:border-carbon/30 hover:bg-carbon/[0.02]"
                 }`}
               >
                 <input
@@ -99,9 +99,9 @@ export default function CancelarCitaModal({
                   value={motivo}
                   checked={motivoSeleccionado === motivo}
                   onChange={() => setMotivoSeleccionado(motivo)}
-                  className="accent-red-400"
+                  className="accent-red-600"
                 />
-                <span className="text-sm text-cream/90">{motivo}</span>
+                <span className="text-sm text-carbon/90">{motivo}</span>
               </label>
             ))}
           </div>
@@ -113,16 +113,16 @@ export default function CancelarCitaModal({
               onChange={(e) => setOtroTexto(e.target.value)}
               maxLength={300}
               rows={3}
-              className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-cream caret-brass outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-ui placeholder:text-white/50 focus:border-red-400/50 focus:bg-white/[0.08] focus:ring-2 focus:ring-red-400/20"
+              className="w-full resize-none rounded-xl border border-carbon/15 bg-canvas px-4 py-3 text-sm text-carbon caret-signal outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-ui placeholder:text-carbon/60 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
             />
           )}
         </div>
 
-        <div className="flex shrink-0 gap-2 border-t border-line/60 px-5 py-4">
+        <div className="flex shrink-0 gap-2 border-t border-carbon/10 px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-line px-4 py-3 text-sm text-cream/70 transition-colors hover:border-cream/25 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="flex-1 rounded-xl border border-carbon/15 px-4 py-3 text-sm text-carbon/75 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             Volver
           </button>
@@ -130,7 +130,7 @@ export default function CancelarCitaModal({
             type="button"
             onClick={handleConfirmar}
             disabled={!motivoValido}
-            className="flex-1 rounded-xl bg-red-400/90 px-4 py-3 text-sm font-semibold text-ink transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/50 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:bg-red-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Cancelar cita
           </button>

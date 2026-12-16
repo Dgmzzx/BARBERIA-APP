@@ -25,7 +25,7 @@ function crearToast(evento: EventoSSE): Toast | null {
       type: "recordatorio",
       titulo: "Recordatorio",
       descripcion: `${d.cliente} — ${d.servicio ?? "Sin servicio"} a las ${d.hora}`,
-      punto: "bg-amber-400",
+      punto: "bg-signal",
       timestamp: Date.now(),
     };
   }
@@ -43,7 +43,7 @@ function crearToast(evento: EventoSSE): Toast | null {
           eventType: "INSERT",
           titulo: "Nueva cita",
           descripcion: `${nombre} — ${servicio}`,
-          punto: "bg-brass",
+          punto: "bg-signal",
           timestamp: Date.now(),
         };
       case "UPDATE":
@@ -53,7 +53,7 @@ function crearToast(evento: EventoSSE): Toast | null {
           eventType: "UPDATE",
           titulo: "Cita actualizada",
           descripcion: `${nombre}`,
-          punto: "bg-cream/60",
+          punto: "bg-carbon/60",
           timestamp: Date.now(),
         };
       case "DELETE":
@@ -63,7 +63,7 @@ function crearToast(evento: EventoSSE): Toast | null {
           eventType: "DELETE",
           titulo: "Cita eliminada",
           descripcion: nombre,
-          punto: "bg-red-400",
+          punto: "bg-red-500",
           timestamp: Date.now(),
         };
     }
@@ -104,7 +104,7 @@ export default function NotificacionToast({
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="pointer-events-auto rounded-xl border border-line bg-surface/95 p-4 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.8)] motion-safe:animate-fade-up"
+          className="pointer-events-auto rounded-xl border border-carbon/15 bg-canvas p-4 shadow-[0_18px_40px_-18px_rgba(17,17,17,0.28)] motion-safe:animate-fade-up"
         >
           <div className="flex items-start gap-3">
             <span
@@ -112,15 +112,15 @@ export default function NotificacionToast({
               className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${toast.punto}`}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-cream">{toast.titulo}</p>
-              <p className="mt-0.5 truncate text-xs text-cream/55">
+              <p className="text-sm font-medium text-carbon">{toast.titulo}</p>
+              <p className="mt-0.5 truncate text-xs text-carbon/60">
                 {toast.descripcion}
               </p>
             </div>
             <button
               onClick={() => remover(toast.id)}
               aria-label="Descartar notificación"
-              className="touch-target -mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+              className="touch-target -mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-carbon/55 transition-colors hover:bg-carbon/[0.05] hover:text-carbon active:bg-carbon/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
             >
               <svg
                 width="14"
@@ -137,9 +137,9 @@ export default function NotificacionToast({
               </svg>
             </button>
           </div>
-          <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-line/50">
+          <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-carbon/10">
             <div
-              className="h-full rounded-full bg-brass/60"
+              className="h-full rounded-full bg-signal/70"
               style={{
                 animation: `shrink 6s linear forwards`,
               }}

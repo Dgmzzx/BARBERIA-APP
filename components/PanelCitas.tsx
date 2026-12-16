@@ -34,16 +34,16 @@ type CitaConServicio = {
 };
 
 const claseAccionPrimaria =
-  "rounded-lg bg-brass px-3 py-2 text-xs font-semibold text-ink transition-[filter,transform] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60";
+  "rounded-lg bg-signal px-3 py-2 text-xs font-semibold text-carbon transition-[transform,box-shadow] duration-150 ease-ui hover:shadow-[0_10px_20px_-12px_rgba(21,145,234,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:cursor-not-allowed disabled:opacity-40";
 
 const claseAccion =
-  "rounded-lg border border-line px-3 py-2 text-xs text-cream/70 transition-colors hover:border-cream/25 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40";
+  "rounded-lg border border-carbon/15 px-3 py-2 text-xs text-carbon/75 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30";
 
 const claseAccionPeligro =
-  "rounded-lg border border-line px-3 py-2 text-xs text-cream/70 transition-colors hover:border-red-400/40 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/40";
+  "rounded-lg border border-carbon/15 px-3 py-2 text-xs text-carbon/75 transition-colors hover:border-red-500/40 hover:bg-red-500/[0.04] hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/30";
 
 const claseIcono =
-  "touch-target flex h-8 w-8 items-center justify-center rounded-lg border border-line text-cream/55 transition-colors hover:border-cream/25 hover:text-cream active:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40";
+  "touch-target flex h-8 w-8 items-center justify-center rounded-lg border border-carbon/15 text-carbon/60 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon active:bg-carbon/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30";
 
 export default function PanelCitas({
   negocioId,
@@ -254,8 +254,8 @@ export default function PanelCitas({
 
   if (citas.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-14 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white/[0.04] text-brass">
+      <div className="flex flex-col items-center rounded-2xl border border-dashed border-carbon/20 bg-canvas px-6 py-14 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-carbon/15 bg-carbon/[0.02] text-signal">
           <svg
             width="20"
             height="20"
@@ -274,10 +274,10 @@ export default function PanelCitas({
             <path d="m9 16 2 2 4-4" />
           </svg>
         </span>
-        <p className="mt-4 font-display text-lg text-cream">
+        <p className="mt-4 font-display text-lg text-carbon">
           No hay citas por ahora
         </p>
-        <p className="mt-1 max-w-xs text-sm leading-relaxed text-cream/55">
+        <p className="mt-1 max-w-xs text-sm leading-relaxed text-carbon/60">
           Cuando un cliente reserve, la cita aparecerá aquí al instante.
         </p>
         <NotificacionToast evento={eventoSSE} />
@@ -298,13 +298,13 @@ export default function PanelCitas({
         <section key={fecha}>
           {grupos.length > 1 && (
             <div className="mb-3 flex items-center gap-3">
-              <h3 className="text-sm font-medium text-cream/80">
+              <h3 className="text-sm font-medium text-carbon/80">
                 {formatearFechaLarga(fecha)}
               </h3>
-              <span className="font-mono text-[11px] tabular-nums text-cream/55">
+              <span className="font-mono text-[11px] tabular-nums text-carbon/60">
                 {delDia.length === 1 ? "1 cita" : `${delDia.length} citas`}
               </span>
-              <span aria-hidden="true" className="h-px flex-1 bg-line/70" />
+              <span aria-hidden="true" className="h-px flex-1 bg-carbon/10" />
             </div>
           )}
 
@@ -314,14 +314,14 @@ export default function PanelCitas({
               return (
                 <article
                   key={cita.id}
-                  className="rounded-2xl border border-line bg-surface/50 p-4 transition-colors hover:border-cream/15 sm:px-5"
+                  className="rounded-2xl border border-carbon/10 bg-canvas p-4 transition-colors hover:border-carbon/20 sm:px-5"
                 >
                   <div className="flex gap-4">
                     <div className="w-14 shrink-0 pt-0.5 text-right">
-                      <p className="font-mono text-[15px] leading-none tabular-nums text-brass">
+                      <p className="font-mono text-[15px] font-medium leading-none tabular-nums text-carbon">
                         {horaTexto}
                       </p>
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cream/55">
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-carbon/60">
                         {periodo}
                       </p>
                     </div>
@@ -329,18 +329,18 @@ export default function PanelCitas({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-[15px] font-medium text-cream">
+                          <p className="truncate text-[15px] font-medium text-carbon">
                             {cita.nombre_cliente}
                           </p>
-                          <p className="mt-0.5 truncate text-[13px] text-cream/55">
+                          <p className="mt-0.5 truncate text-[13px] text-carbon/60">
                             {cita.servicios?.nombre ?? "Sin servicio"}
-                            <span className="text-cream/30"> · </span>
+                            <span className="text-carbon/30"> · </span>
                             <span className="font-mono text-xs tabular-nums">
                               {cita.telefono_cliente}
                             </span>
                           </p>
                           {cita.motivo_cancelacion && (
-                            <p className="mt-1 text-xs text-red-300/90">
+                            <p className="mt-1 text-xs text-red-700/90">
                               Motivo: {cita.motivo_cancelacion}
                             </p>
                           )}
@@ -440,7 +440,7 @@ export default function PanelCitas({
                           {cita.telefono_cliente && (
                             <button
                               onClick={() => abrirWhatsApp(cita.telefono_cliente)}
-                              className={`${claseIcono} hover:border-green-400/40 hover:text-green-400`}
+                              className="touch-target flex h-8 w-8 items-center justify-center rounded-lg border border-carbon/15 text-carbon/60 transition-colors hover:border-green-600/40 hover:bg-green-600/[0.04] hover:text-green-700 active:bg-green-600/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600/30"
                               aria-label={`Escribir por WhatsApp a ${cita.nombre_cliente}`}
                               title="Contactar por WhatsApp"
                             >

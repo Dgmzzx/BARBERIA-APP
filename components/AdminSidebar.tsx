@@ -102,8 +102,8 @@ export default function AdminSidebar({
 
   const marca = (
     <div className="flex min-w-0 items-center gap-3">
-      <Logo height={28} chip />
-      <span className="truncate font-display text-lg leading-tight text-cream">
+      <Logo height={28} />
+      <span className="truncate font-display text-lg leading-tight text-carbon">
         {negocioNombre}
       </span>
     </div>
@@ -111,14 +111,14 @@ export default function AdminSidebar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-ink/90 px-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-carbon/10 bg-canvas px-3 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Abrir menú"
           aria-expanded={mobileOpen}
           aria-controls="menu-admin"
-          className="touch-target -ml-1 flex h-10 w-10 items-center justify-center rounded-lg text-cream/70 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+          className="touch-target -ml-1 flex h-10 w-10 items-center justify-center rounded-lg text-carbon/65 transition-colors hover:bg-carbon/[0.04] hover:text-carbon active:bg-carbon/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
@@ -131,7 +131,7 @@ export default function AdminSidebar({
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-ink/70 lg:hidden"
+          className="fixed inset-0 z-30 bg-carbon/40 lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
@@ -139,17 +139,17 @@ export default function AdminSidebar({
 
       <aside
         id="menu-admin"
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col border-r border-line bg-surface transition-transform duration-200 ease-ui lg:static lg:z-auto lg:w-64 lg:translate-x-0 xl:w-72 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col border-r border-carbon/10 bg-canvas transition-transform duration-200 ease-ui lg:static lg:z-auto lg:w-64 lg:translate-x-0 xl:w-72 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-line/60 px-4 py-5">
+        <div className="flex items-center justify-between gap-2 border-b border-carbon/10 px-4 py-5">
           {marca}
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Cerrar menú"
-            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-cream/55 transition-colors hover:bg-white/[0.05] hover:text-cream active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40 lg:hidden"
+            className="touch-target -mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-carbon/55 transition-colors hover:bg-carbon/[0.04] hover:text-carbon active:bg-carbon/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30 lg:hidden"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -170,25 +170,25 @@ export default function AdminSidebar({
                 href={`${basePath}${href}`}
                 onClick={() => setMobileOpen(false)}
                 aria-current={esActivo ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40 ${
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30 ${
                   esActivo
-                    ? "bg-brass/10 font-medium text-brass"
-                    : "text-cream/65 hover:bg-white/[0.05] hover:text-cream"
+                    ? "bg-signal/10 font-medium text-carbon"
+                    : "text-carbon/65 hover:bg-carbon/[0.04] hover:text-carbon"
                 }`}
               >
-                <Icono className="shrink-0" />
+                <Icono className={`shrink-0 ${esActivo ? "text-signal" : ""}`} />
                 {label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="space-y-1 border-t border-line/60 px-3 py-4">
+        <div className="space-y-1 border-t border-carbon/10 px-3 py-4">
           <Link
             href={`/${negocioSlug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-cream/65 transition-colors duration-150 ease-ui hover:bg-white/[0.05] hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-carbon/65 transition-colors duration-150 ease-ui hover:bg-carbon/[0.04] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
               <path d="M15 3h6v6" />
@@ -200,7 +200,7 @@ export default function AdminSidebar({
           <button
             type="button"
             onClick={cerrarSesion}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-cream/65 transition-colors duration-150 ease-ui hover:bg-white/[0.05] hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-carbon/65 transition-colors duration-150 ease-ui hover:bg-carbon/[0.04] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

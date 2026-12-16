@@ -5,16 +5,16 @@ import type { Servicio } from "@/lib/types";
 import SwitchEstado from "./SwitchEstado";
 
 const claseCampo =
-  "w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-cream caret-brass outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-ui placeholder:text-white/50 focus:border-brass/60 focus:bg-white/[0.08] focus:ring-2 focus:ring-brass/20";
+  "w-full rounded-xl border border-carbon/15 bg-canvas px-4 py-3 text-sm text-carbon caret-signal outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-ui placeholder:text-carbon/60 focus:border-signal focus:ring-2 focus:ring-signal/25";
 
 const claseEtiqueta =
-  "block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55";
+  "block text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60";
 
 const claseBotonPrimario =
-  "rounded-xl bg-brass px-4 py-2.5 text-sm font-semibold text-ink transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 disabled:cursor-not-allowed disabled:opacity-40";
+  "rounded-xl bg-signal px-4 py-2.5 text-sm font-semibold text-carbon transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:shadow-[0_12px_26px_-16px_rgba(21,145,234,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none";
 
 const claseBotonSecundario =
-  "rounded-xl border border-line px-4 py-2.5 text-sm text-cream/70 transition-colors hover:border-cream/25 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40";
+  "rounded-xl border border-carbon/15 px-4 py-2.5 text-sm text-carbon/75 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30";
 
 export default function ServiciosList({
   serviciosIniciales,
@@ -129,7 +129,7 @@ export default function ServiciosList({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-cream/55">
+        <p className="text-sm text-carbon/60">
           {servicios.length === 1 ? "1 servicio" : `${servicios.length} servicios`}
         </p>
         <button
@@ -147,7 +147,7 @@ export default function ServiciosList({
       </div>
 
       {mostrandoForm && (
-        <div className="space-y-3 rounded-2xl border border-line bg-surface/50 p-4 sm:p-5">
+        <div className="space-y-3 rounded-2xl border border-carbon/10 bg-canvas p-4 sm:p-5">
           <div>
             <label htmlFor="servicio-nombre" className={claseEtiqueta}>
               Nombre
@@ -225,8 +225,8 @@ export default function ServiciosList({
       )}
 
       {servicios.length === 0 && !mostrandoForm ? (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-12 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white/[0.04] text-brass">
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-carbon/20 bg-canvas px-6 py-12 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-carbon/15 bg-carbon/[0.02] text-signal">
             <svg
               width="20"
               height="20"
@@ -245,10 +245,10 @@ export default function ServiciosList({
               <path d="M14.8 14.8 20 20" />
             </svg>
           </span>
-          <p className="mt-4 font-display text-lg text-cream">
+          <p className="mt-4 font-display text-lg text-carbon">
             Aún no hay servicios
           </p>
-          <p className="mt-1 max-w-xs text-sm leading-relaxed text-cream/55">
+          <p className="mt-1 max-w-xs text-sm leading-relaxed text-carbon/60">
             Agrega tu primer servicio para que tus clientes puedan reservarlo.
           </p>
         </div>
@@ -257,13 +257,13 @@ export default function ServiciosList({
           {servicios.map((s) => (
             <div
               key={s.id}
-              className={`rounded-2xl border bg-surface/50 p-4 transition-colors ${
-                editandoId === s.id ? "border-brass/40" : "border-line hover:border-cream/15"
+              className={`rounded-2xl border bg-canvas p-4 transition-colors ${
+                editandoId === s.id ? "border-signal/50" : "border-carbon/10 hover:border-carbon/20"
               }`}
             >
               {editandoId === s.id ? (
                 <div className="space-y-3">
-                  <p className="text-sm font-medium text-cream">
+                  <p className="text-sm font-medium text-carbon">
                     Editar servicio
                   </p>
                   <div>
@@ -355,16 +355,16 @@ export default function ServiciosList({
                   <div className="min-w-0">
                     <p
                       className={`break-words text-sm font-medium ${
-                        s.activo ? "text-cream" : "text-cream/55"
+                        s.activo ? "text-carbon" : "text-carbon/60"
                       }`}
                     >
                       {s.nombre}
                     </p>
-                    <p className="mt-0.5 font-mono text-xs tabular-nums text-cream/55">
+                    <p className="mt-0.5 font-mono text-xs tabular-nums text-carbon/60">
                       ${s.precio} · {s.duracion_minutos} min
                     </p>
                     {s.descripcion && (
-                      <p className="mt-1.5 break-words text-[13px] leading-relaxed text-cream/55">
+                      <p className="mt-1.5 break-words text-[13px] leading-relaxed text-carbon/60">
                         {s.descripcion}
                       </p>
                     )}
@@ -380,7 +380,7 @@ export default function ServiciosList({
                           descripcion: s.descripcion ?? "",
                         });
                       }}
-                      className="touch-target flex h-9 w-9 items-center justify-center rounded-lg border border-line text-cream/55 transition-colors hover:border-cream/25 hover:text-cream active:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/40"
+                      className="touch-target flex h-9 w-9 items-center justify-center rounded-lg border border-carbon/15 text-carbon/60 transition-colors hover:border-carbon/30 hover:bg-carbon/[0.03] hover:text-carbon active:bg-carbon/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30"
                       aria-label={`Editar servicio ${s.nombre}`}
                       title="Editar servicio"
                     >

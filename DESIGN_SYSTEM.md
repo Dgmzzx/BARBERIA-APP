@@ -29,8 +29,8 @@ rounded:
 
 - **Portada (`/` y `/[negocio]`):** migrada a Paper Signal.
 - **Reserva (`/[negocio]/reservar`):** migrada a Paper Signal con franja de próximos días, horarios agrupados por mañana/tarde, validación inline, resumen persistente y confirmación con acciones.
-- **Login y panel (`/[negocio]/admin/*`):** conservan el tema oscuro cálido (tinta/bronce) hasta la siguiente fase.
-- Los tokens nuevos (`canvas`, `carbon`, `signal`) viven junto a los tokens legacy (`ink`, `surface`, `cream`, `brass`, `line`) para que la migración sea incremental y no rompa pantallas existentes.
+- **Login y panel (`/[negocio]/admin/*`):** migrados a Paper Signal en modo Operate: sidebar y tarjetas blancas sobre fondo `carbon/[0.025]`, navegación activa con tinte signal, acciones primarias signal/carbón, chips de estado con etiqueta textual y rojo semántico solo para peligro/cancelación.
+- El tema claro es global (`color-scheme: light`, fondo `canvas`, texto `carbon`, foco y caret `signal`). Los tokens legacy oscuros (`ink`, `surface`, `cream`, `brass`, `line`) se retiraron de Tailwind y `globals.css`; la paleta activa es solo `canvas`, `carbon` y `signal`.
 
 ## Paleta y regla 60-30-10
 
@@ -68,6 +68,10 @@ La identidad se apoya en tres colores y sus tintes por opacidad. No se introduce
 - **Menú de servicios:** filas numeradas, línea punteada entre nombre y precio, duración en mono y flecha que aparece al hover. Cada fila lleva a la reserva.
 - **Banda negra:** horario semanal con el día actual resaltado por un punto azul y texto blanco; contacto con enlaces a teléfono, WhatsApp y mapa.
 - **Barra móvil:** CTA fija al hacer scroll, con estado y próximo cupo; respeta `safe-area-inset-bottom`.
+- **Login admin:** tarjeta blanca con borde `carbon/10` sobre canvas limpio, línea signal, campos claros con foco azul, botón signal con texto carbón y error en rojo semántico.
+- **Panel admin:** fondo de trabajo `carbon/[0.025]`, sidebar y tarjetas blancas con borde `carbon/10`, navegación activa `bg-signal/10` con icono signal, títulos Fraunces y horas/cifras en JetBrains Mono.
+- **Estados de cita:** chips con etiqueta textual e icono/color de apoyo; pendiente con acento signal, en proceso con relleno carbón, completada/no asistió en tono neutro y cancelada en rojo semántico.
+- **Diálogos admin:** superficie blanca, scrim `carbon/40`, campos claros y confirmación destructiva en rojo; conservan la misma lógica de ficha, reprogramación y cancelación.
 
 ## Movimiento
 

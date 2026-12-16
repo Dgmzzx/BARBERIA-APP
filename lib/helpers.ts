@@ -122,19 +122,19 @@ export function validarEmail(email: string): boolean {
 export function badgeColor(estado: string): string {
   switch (estado) {
     case "pendiente":
-      return "border-brass/40 bg-brass/10 text-brass";
+      return "border-signal/45 bg-signal/10 text-carbon";
     case "confirmada":
-      return "border-cream/25 bg-white/[0.06] text-cream";
+      return "border-carbon/20 bg-canvas text-carbon";
     case "en_proceso":
-      return "border-brass bg-brass text-ink";
+      return "border-carbon bg-carbon text-canvas";
     case "completada":
-      return "border-line text-cream/55";
+      return "border-carbon/15 bg-carbon/[0.03] text-carbon/65";
     case "cancelada":
-      return "border-red-400/30 bg-red-400/10 text-red-300";
+      return "border-red-500/30 bg-red-500/[0.07] text-red-700";
     case "no_asistio":
-      return "border-line text-cream/55";
+      return "border-carbon/15 bg-carbon/[0.03] text-carbon/65";
     default:
-      return "border-line text-cream/60";
+      return "border-carbon/15 bg-canvas text-carbon/65";
   }
 }
 

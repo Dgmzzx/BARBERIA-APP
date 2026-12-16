@@ -83,7 +83,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
 
   return (
     <LiveStatusProvider negocioId={negocio.id} dias={dias}>
-      <div className="tema-claro min-h-dvh bg-canvas pb-20 text-carbon sm:pb-0">
+      <div className="min-h-dvh bg-canvas pb-20 text-carbon sm:pb-0">
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-carbon focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
@@ -120,7 +120,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
               <div className="motion-safe:animate-fade-up">
                 <div className="flex items-center gap-3">
-                  <LineaBarberia variant="signal" className="w-10" />
+                  <LineaBarberia className="w-10" />
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
                     Barbería · Reserva en línea
                   </p>
@@ -226,7 +226,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
               <div className="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <LineaBarberia variant="signal" className="w-10" />
+                  <LineaBarberia className="w-10" />
                   <h2
                     id="como-funciona-titulo"
                     className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
@@ -281,7 +281,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
               <div className="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <LineaBarberia variant="signal" className="w-10" />
+                  <LineaBarberia className="w-10" />
                   <h2
                     id="servicios-titulo"
                     className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
@@ -379,7 +379,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
           >
             <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-24">
               <div className="reveal">
-                <LineaBarberia variant="signal" className="w-10" />
+                <LineaBarberia className="w-10" />
                 <h2
                   id="horario-titulo"
                   className="mt-4 font-display text-4xl leading-tight text-canvas sm:text-5xl"
@@ -416,7 +416,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 aria-labelledby="contacto-titulo"
                 className="scroll-mt-24"
               >
-                <LineaBarberia variant="signal" className="w-10" />
+                <LineaBarberia className="w-10" />
                 <h2
                   id="contacto-titulo"
                   className="mt-4 font-display text-4xl leading-tight text-canvas sm:text-5xl"

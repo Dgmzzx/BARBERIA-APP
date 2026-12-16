@@ -35,7 +35,7 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
   const horarios = negocio.horarios ?? [];
 
   return (
-    <div className="tema-claro min-h-dvh bg-canvas pb-24 text-carbon lg:pb-0">
+    <div className="min-h-dvh bg-canvas pb-24 text-carbon lg:pb-0">
       <header className="sticky top-0 z-40 border-b border-carbon/10 bg-canvas">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
           <Link
@@ -62,7 +62,7 @@ export default async function PaginaReserva({ slug }: { slug: string }) {
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <div className="max-w-2xl motion-safe:animate-fade-up">
           <div className="flex items-center gap-3">
-            <LineaBarberia variant="signal" className="w-10" />
+            <LineaBarberia className="w-10" />
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-carbon/60">
               Reserva en línea
             </p>

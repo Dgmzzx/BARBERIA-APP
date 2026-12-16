@@ -3,14 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import LineaBarberia from "@/components/LineaBarberia";
 import { useRouter } from "next/navigation";
 import { crearClienteSupabase } from "@/lib/supabase/client";
 
 const claseCampo =
-  "w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-[15px] text-cream caret-brass outline-none transition-[background-color,border-color,box-shadow] duration-200 ease-ui placeholder:text-white/50 focus:border-brass/60 focus:bg-white/[0.08] focus:ring-2 focus:ring-brass/20";
+  "w-full rounded-xl border border-carbon/15 bg-canvas px-4 py-3 text-[15px] text-carbon caret-signal outline-none transition-[border-color,box-shadow,background-color] duration-200 ease-ui placeholder:text-carbon/60 focus:border-signal focus:ring-2 focus:ring-signal/25";
 
 const claseEtiqueta =
-  "block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55";
+  "block text-[11px] font-medium uppercase tracking-[0.14em] text-carbon/60";
 
 export default function LoginForm({
   negocioSlug,
@@ -53,18 +54,19 @@ export default function LoginForm({
   return (
     <div className="w-full max-w-sm">
       <div className="flex flex-col items-center text-center">
-        <Logo height={44} chip />
-        <h1 className="mt-5 font-display text-[28px] leading-tight text-cream">
+        <LineaBarberia className="mb-5 w-10" />
+        <Logo height={44} />
+        <h1 className="mt-5 font-display text-[28px] leading-tight text-carbon text-balance">
           {negocioNombre ?? "Panel de administración"}
         </h1>
         {negocioNombre && (
-          <p className="mt-1.5 text-sm text-cream/55">Panel de administración</p>
+          <p className="mt-1.5 text-sm text-carbon/60">Panel de administración</p>
         )}
       </div>
 
       <form
         onSubmit={iniciarSesion}
-        className="mt-8 space-y-5 rounded-2xl border border-line bg-surface/70 p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] motion-safe:animate-fade-up sm:p-7"
+        className="mt-8 space-y-5 rounded-2xl border border-carbon/10 bg-canvas p-6 shadow-[0_24px_60px_-32px_rgba(17,17,17,0.22)] motion-safe:animate-fade-up sm:p-7"
       >
         <div>
           <label htmlFor="correo" className={claseEtiqueta}>
@@ -102,7 +104,7 @@ export default function LoginForm({
               type="button"
               onClick={() => setMostrarClave((v) => !v)}
               aria-label={mostrarClave ? "Ocultar contraseña" : "Mostrar contraseña"}
-              className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-cream/55 transition-colors hover:text-cream/80 focus-visible:text-cream focus-visible:outline-none"
+              className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-carbon/55 transition-colors hover:text-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-signal/40"
             >
               {mostrarClave ? (
                 <svg
@@ -144,7 +146,7 @@ export default function LoginForm({
         {error && (
           <p
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-red-400/25 bg-red-400/10 px-4 py-3 text-[13px] leading-relaxed text-red-200"
+            className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.06] px-4 py-3 text-[13px] leading-relaxed text-red-700"
           >
             <svg
               width="16"
@@ -169,12 +171,12 @@ export default function LoginForm({
         <button
           type="submit"
           disabled={enviando}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brass px-6 py-3.5 text-[15px] font-semibold text-ink shadow-lg shadow-brass/25 transition-[filter,transform,opacity] duration-150 ease-ui hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-6 py-3.5 text-[15px] font-semibold text-carbon shadow-[0_14px_30px_-16px_rgba(21,145,234,0.9)] transition-[transform,box-shadow,opacity] duration-150 ease-ui hover:shadow-[0_18px_34px_-16px_rgba(21,145,234,0.95)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
         >
           {enviando && (
             <span
               aria-hidden="true"
-              className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-carbon/30 border-t-carbon"
             />
           )}
           {enviando ? "Entrando…" : "Entrar"}
@@ -184,7 +186,7 @@ export default function LoginForm({
       <p className="mt-6 text-center">
         <Link
           href={`/${negocioSlug}`}
-          className="text-[13px] text-cream/55 underline-offset-4 transition-colors hover:text-brass hover:underline"
+          className="text-[13px] text-carbon/60 underline-offset-4 transition-colors hover:text-carbon hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 rounded-sm"
         >
           Volver a la página de reservas
         </Link>
