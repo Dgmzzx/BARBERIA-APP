@@ -3,13 +3,29 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BarraReservaMovil from "@/components/BarraReservaMovil";
 import HorarioSemanal from "@/components/HorarioSemanal";
+import {
+  IconoInstagram,
+  IconoTelefono,
+  IconoUbicacion,
+  IconoWhatsApp,
+} from "@/components/IconosContacto";
 import LineaBarberia from "@/components/LineaBarberia";
 import Logo from "@/components/Logo";
 import LiveStatusCard from "@/components/LiveStatusCard";
 import LiveStatusProvider from "@/components/LiveStatusProvider";
 import NavSecciones from "@/components/NavSecciones";
+import { configuracionNegocio } from "@/lib/configuracion-negocio";
 import { construirDias } from "@/lib/disponibilidad";
-import { telefonoInternacional, urlWhatsApp } from "@/lib/helpers";
+import {
+  formatearPrecioRD,
+  normalizarUrlExterna,
+  telefonoInternacional,
+  urlWhatsApp,
+} from "@/lib/helpers";
+import {
+  existeArchivoPublico,
+  listarImagenesPublicas,
+} from "@/lib/public-assets";
 import {
   obtenerNegocioConHorarios,
   obtenerServiciosActivos,
@@ -34,6 +50,15 @@ function IconoFlecha() {
   );
 }
 
+function usuarioInstagram(url: string): string {
+  try {
+    const segmento = new URL(url).pathname.split("/").filter(Boolean)[0];
+    return segmento ? `@${decodeURIComponent(segmento)}` : "Ver perfil";
+  } catch {
+    return "Ver perfil";
+  }
+}
+
 export default async function PaginaInicio({ slug }: { slug: string }) {
   const negocio = await obtenerNegocioConHorarios(slug);
 
@@ -42,29 +67,54 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
   const servicios = await obtenerServiciosActivos(negocio.id);
   const dias = construirDias(negocio, negocio.horarios ?? []);
   const descripcion = negocio.descripcion?.trim();
-  const direccion = negocio.direccion?.trim();
-  const telefono = negocio.telefono?.trim();
-  const telefonoEnlace = telefono
-    ? `tel:+${telefonoInternacional(telefono)}`
-    : null;
-  const whatsappEnlace =
-    telefono && telefonoInternacional(telefono).length >= 10
-      ? urlWhatsApp(telefono, "Hola, quiero información sobre sus servicios.")
+
+  const config = configuracionNegocio;
+  const whatsapp = config.whatsapp.trim();
+  const telefono = config.telefono.trim();
+  const direccion = config.direccion.trim();
+  const googleMapsUrl = normalizarUrlExterna(config.googleMapsUrl);
+  const googleMapsEmbedUrl = normalizarUrlExterna(config.googleMapsEmbedUrl);
+  const instagramUrl = normalizarUrlExterna(config.instagramUrl);
+  const nombreBarbero = config.barbero.nombre.trim();
+  const fotoBarbero = config.barbero.foto.trim();
+  const [fotosGaleria, hayFotoBarbero] = await Promise.all([
+    listarImagenesPublicas("galeria"),
+    fotoBarbero ? existeArchivoPublico(fotoBarbero) : Promise.resolve(false),
+  ]);
+
+  const telefonoEnlace =
+    telefono && /^\d{7,15}$/.test(telefonoInternacional(telefono))
+      ? `tel:+${telefonoInternacional(telefono)}`
       : null;
-  const mapaEnlace = direccion
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`
+  const whatsappEnlace =
+    whatsapp && /^\d{10,15}$/.test(telefonoInternacional(whatsapp))
+      ? urlWhatsApp(whatsapp, "Hola, quiero información sobre sus servicios.")
+      : null;
+  const instagramUsuario = instagramUrl
+    ? usuarioInstagram(instagramUrl)
     : null;
   const hayHorario = dias.length > 0;
-  const hayContacto = Boolean(direccion || telefonoEnlace || whatsappEnlace);
-  const precios = servicios
-    .map((servicio) => Number(servicio.precio))
-    .filter((precio) => Number.isFinite(precio));
-  const precioMin = precios.length > 0 ? Math.min(...precios) : null;
+  const hayContacto = Boolean(
+    direccion ||
+      telefonoEnlace ||
+      whatsappEnlace ||
+      googleMapsUrl ||
+      instagramUrl,
+  );
+  const serviciosPortada = servicios.slice(0, 4);
+  const columnasGaleria =
+    fotosGaleria.length > 0 && fotosGaleria.length % 4 === 0
+      ? "sm:grid-cols-3 lg:grid-cols-4"
+      : "sm:grid-cols-3";
   const enlacesNav = [
     { href: "#servicios", label: "Servicios" },
     { href: "#como-funciona", label: "Cómo funciona" },
+    ...(nombreBarbero ? [{ href: "#tu-barbero", label: "Tu barbero" }] : []),
+    ...(fotosGaleria.length > 0
+      ? [{ href: "#galeria", label: "Galería" }]
+      : []),
     { href: "#horario", label: "Horario" },
-    ...(hayContacto ? [{ href: "#contacto", label: "Contacto" }] : []),
+    { href: "#contacto", label: "Contacto" },
   ];
   const pasosReserva = [
     {
@@ -81,6 +131,16 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
     },
   ];
 
+  const claseTarjetaContacto =
+    "flex min-h-[4.5rem] items-center gap-3 rounded-xl border border-canvas/15 bg-canvas/[0.04] p-4";
+  const claseTarjetaContactoEnlace = `${claseTarjetaContacto} group transition-[border-color,background-color] duration-200 ease-ui hover:border-signal hover:bg-canvas/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon`;
+  const claseIconoContacto =
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-signal text-carbon";
+  const claseEtiquetaContacto =
+    "block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-canvas/70";
+  const claseValorContacto =
+    "mt-0.5 block break-words text-[15px] leading-snug text-canvas transition-colors group-hover:text-signal";
+
   return (
     <LiveStatusProvider negocioId={negocio.id} dias={dias}>
       <div className="min-h-dvh bg-canvas pb-20 text-carbon sm:pb-0">
@@ -95,12 +155,9 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
             <Link
               href={`/${slug}`}
-              className="group flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
-              <Logo height={28} priority />
-              <span className="truncate font-display text-base leading-tight text-carbon sm:text-lg">
-                {negocio.nombre}
-              </span>
+              <Logo height={28} priority alt="Barbería Wady" />
             </Link>
 
             <NavSecciones enlaces={enlacesNav} />
@@ -116,8 +173,8 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
         </header>
 
         <main id="contenido">
-          <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:pb-24 lg:pt-20">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
+          <section className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-8 lg:pb-14 lg:pt-10">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-10 xl:gap-12">
               <div className="motion-safe:animate-fade-up">
                 <div className="flex items-center gap-3">
                   <LineaBarberia className="w-10" />
@@ -126,22 +183,22 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                   </p>
                 </div>
 
-                <h1 className="mt-5 break-words text-balance font-display text-5xl leading-[0.93] tracking-[-0.03em] text-carbon sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+                <h1 className="mt-4 break-words text-balance font-display text-[2.75rem] leading-[0.93] tracking-[-0.03em] text-carbon sm:text-6xl xl:text-7xl">
                   {negocio.nombre}
                 </h1>
 
                 {descripcion && (
-                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-carbon/70">
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-carbon/75 sm:text-lg">
                     {descripcion}
                   </p>
                 )}
 
-                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-carbon/60">
+                <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-carbon/70 sm:text-[15px]">
                   Reserva tu cita en línea, sin llamadas ni esperas. Elige
                   servicio, fecha y hora en segundos.
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Link
                     href={`/${slug}/reservar`}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-signal px-6 text-[15px] font-semibold text-carbon transition-[transform,box-shadow] duration-150 ease-ui hover:shadow-[0_14px_30px_-14px_rgba(21,145,234,0.9)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-carbon focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
@@ -160,32 +217,40 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                   )}
                 </div>
 
-                <dl className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-carbon/10 pt-6">
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
+                {serviciosPortada.length > 0 && (
+                  <div className="mt-5 max-w-md border-t border-carbon/10 pt-4">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-carbon/60">
                       Servicios
-                    </dt>
-                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
-                      {servicios.length > 0 ? servicios.length : "—"}
-                    </dd>
+                    </p>
+                    <ul className="mt-1 divide-y divide-carbon/10">
+                      {serviciosPortada.map((servicio) => (
+                        <li
+                          key={servicio.id}
+                          className="flex items-baseline justify-between gap-3 py-2"
+                        >
+                          <span className="min-w-0 truncate text-sm font-medium text-carbon">
+                            {servicio.nombre}
+                          </span>
+                          <span className="flex shrink-0 items-baseline gap-3 font-mono text-[11px] tabular-nums text-carbon/70">
+                            <span>{servicio.duracion_minutos} min</span>
+                            <span className="text-[13px] font-medium text-carbon">
+                              {formatearPrecioRD(servicio.precio)}
+                            </span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {servicios.length > serviciosPortada.length && (
+                      <a
+                        href="#servicios"
+                        className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                      >
+                        Ver todos los servicios
+                        <IconoFlecha />
+                      </a>
+                    )}
                   </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
-                      Desde
-                    </dt>
-                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
-                      {precioMin !== null ? `$${precioMin}` : "—"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
-                      Reserva
-                    </dt>
-                    <dd className="mt-1 font-display text-xl leading-none text-carbon">
-                      En línea
-                    </dd>
-                  </div>
-                </dl>
+                )}
               </div>
 
               <div className="relative motion-safe:animate-fade-up">
@@ -195,23 +260,16 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                     alt="Barbero cortando el cabello a un cliente en la barbería"
                     fill
                     priority
-                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    sizes="(min-width: 1024px) 35vw, 100vw"
                     className="object-cover grayscale contrast-[1.05] transition-transform duration-700 ease-ui motion-safe:group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-carbon/40 via-transparent to-transparent"
                   />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-canvas/20 bg-carbon/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-canvas backdrop-blur-sm">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-signal"
-                      aria-hidden="true"
-                    />
-                    En vivo
-                  </span>
                 </div>
 
-                <div className="mt-4 lg:absolute lg:-bottom-6 lg:-left-6 lg:mt-0 lg:w-[min(21rem,calc(100%-2rem))]">
+                <div className="mt-3 lg:absolute lg:-bottom-5 lg:-left-5 lg:mt-0 lg:w-[min(21rem,calc(100%-2rem))]">
                   <LiveStatusCard slug={slug} />
                 </div>
               </div>
@@ -223,13 +281,13 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             aria-labelledby="como-funciona-titulo"
             className="scroll-mt-24 border-t border-carbon/10 bg-carbon/[0.025]"
           >
-            <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+            <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
               <div className="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <LineaBarberia className="w-10" />
                   <h2
                     id="como-funciona-titulo"
-                    className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
+                    className="mt-3 font-display text-3xl leading-tight tracking-[-0.01em] text-carbon sm:text-4xl"
                   >
                     Cómo funciona
                   </h2>
@@ -239,7 +297,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 </p>
               </div>
 
-              <ol className="reveal mt-10 grid gap-8 border-t border-carbon/10 pt-8 sm:grid-cols-3 sm:gap-10">
+              <ol className="reveal mt-6 grid gap-4 border-t border-carbon/10 pt-6 sm:grid-cols-3 sm:gap-8">
                 {pasosReserva.map((paso, indice) => (
                   <li key={paso.titulo}>
                     <div className="flex items-center gap-2">
@@ -251,25 +309,15 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-3 font-display text-2xl leading-snug text-carbon">
+                    <h3 className="mt-2 font-display text-xl leading-snug text-carbon">
                       {paso.titulo}
                     </h3>
-                    <p className="mt-2 max-w-xs text-sm leading-relaxed text-carbon/60">
+                    <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-carbon/60">
                       {paso.detalle}
                     </p>
                   </li>
                 ))}
               </ol>
-
-              <div className="reveal mt-10">
-                <Link
-                  href={`/${slug}/reservar`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-carbon underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-carbon/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-                >
-                  Reservar cita
-                  <IconoFlecha />
-                </Link>
-              </div>
             </div>
           </section>
 
@@ -323,7 +371,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                                 className="hidden flex-1 border-b border-dotted border-carbon/25 sm:block"
                               />
                               <span className="font-mono text-base font-medium tabular-nums text-carbon sm:hidden">
-                                ${servicio.precio}
+                                {formatearPrecioRD(servicio.precio)}
                               </span>
                             </div>
 
@@ -340,7 +388,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
 
                           <div className="hidden items-center gap-4 sm:flex">
                             <span className="font-mono text-lg font-medium tabular-nums text-carbon">
-                              ${servicio.precio}
+                              {formatearPrecioRD(servicio.precio)}
                             </span>
                             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-carbon/15 text-carbon transition-[background-color,border-color,color,transform] duration-200 ease-ui group-hover:-translate-y-0.5 group-hover:border-signal group-hover:bg-signal group-hover:text-carbon">
                               <IconoFlecha />
@@ -372,6 +420,102 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
             </div>
           </section>
 
+          {nombreBarbero && (
+            <section
+              id="tu-barbero"
+              aria-labelledby="tu-barbero-titulo"
+              className="scroll-mt-24 border-t border-carbon/10"
+            >
+              <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+                <div
+                  className={`reveal grid overflow-hidden rounded-2xl border border-carbon/10 bg-carbon ${
+                    hayFotoBarbero
+                      ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                      : ""
+                  }`}
+                >
+                  {hayFotoBarbero && (
+                    <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[30rem]">
+                      <Image
+                        src={fotoBarbero}
+                        alt={`Retrato de ${nombreBarbero}`}
+                        fill
+                        sizes="(min-width: 1024px) 42vw, 100vw"
+                        className="object-cover grayscale contrast-[1.05]"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:p-12">
+                    <div className="flex items-center gap-3">
+                      <LineaBarberia className="w-10" />
+                      <h2
+                        id="tu-barbero-titulo"
+                        className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-canvas/80"
+                      >
+                        Tu barbero
+                      </h2>
+                    </div>
+
+                    <p
+                      className={`break-words font-display leading-[0.9] tracking-[-0.03em] text-canvas ${
+                        hayFotoBarbero
+                          ? "text-6xl sm:text-7xl lg:text-8xl"
+                          : "text-7xl sm:text-8xl lg:text-9xl"
+                      }`}
+                    >
+                      {nombreBarbero}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {fotosGaleria.length > 0 && (
+            <section
+              id="galeria"
+              aria-labelledby="galeria-titulo"
+              className="scroll-mt-24 border-t border-carbon/10"
+            >
+              <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+                <div className="reveal flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <LineaBarberia className="w-10" />
+                    <h2
+                      id="galeria-titulo"
+                      className="mt-4 font-display text-4xl leading-tight tracking-[-0.01em] text-carbon sm:text-5xl"
+                    >
+                      Galería
+                    </h2>
+                  </div>
+                  <p className="max-w-xs text-sm leading-relaxed text-carbon/60">
+                    Cortes y trabajos recientes.
+                  </p>
+                </div>
+
+                <ul
+                  className={`reveal mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 ${columnasGaleria}`}
+                >
+                  {fotosGaleria.map((foto, indice) => (
+                    <li
+                      key={foto}
+                      className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-carbon/10 bg-carbon/[0.04]"
+                    >
+                      <Image
+                        src={foto}
+                        alt={`Trabajo de barbería en ${negocio.nombre}, foto ${indice + 1}`}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                        className="object-cover grayscale contrast-[1.05] transition-transform duration-500 ease-ui motion-safe:group-hover:scale-[1.03]"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
           <section
             id="horario"
             aria-labelledby="horario-titulo"
@@ -386,7 +530,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 >
                   Horario
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-canvas/60">
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-canvas/80">
                   Consulta los días de atención y reserva en línea. Llega
                   directo a la silla.
                 </p>
@@ -394,7 +538,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 {hayHorario ? (
                   <HorarioSemanal dias={dias} />
                 ) : (
-                  <p className="mt-8 rounded-2xl border border-dashed border-canvas/20 px-5 py-6 text-sm leading-relaxed text-canvas/60">
+                  <p className="mt-8 rounded-2xl border border-dashed border-canvas/20 px-5 py-6 text-sm leading-relaxed text-canvas/80">
                     El horario se está actualizando. Reserva en línea para
                     consultar los cupos disponibles.
                   </p>
@@ -425,62 +569,132 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                 </h2>
 
                 {hayContacto ? (
-                  <div className="mt-8 space-y-5">
-                    {direccion && (
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-canvas/50">
-                          Dirección
-                        </p>
-                        <p className="mt-1.5 break-words text-[15px] leading-relaxed text-canvas/80">
-                          {direccion}
-                        </p>
-                      </div>
+                  <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                    {direccion &&
+                      (googleMapsUrl ? (
+                        <a
+                          href={googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={claseTarjetaContactoEnlace}
+                        >
+                          <span className={claseIconoContacto}>
+                            <IconoUbicacion />
+                          </span>
+                          <span className="min-w-0">
+                            <span className={claseEtiquetaContacto}>
+                              Dirección
+                            </span>
+                            <span className={claseValorContacto}>
+                              {direccion}
+                            </span>
+                          </span>
+                        </a>
+                      ) : (
+                        <div className={claseTarjetaContacto}>
+                          <span className={claseIconoContacto}>
+                            <IconoUbicacion />
+                          </span>
+                          <span className="min-w-0">
+                            <span className={claseEtiquetaContacto}>
+                              Dirección
+                            </span>
+                            <span className={claseValorContacto}>
+                              {direccion}
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+
+                    {googleMapsUrl && !direccion && (
+                      <a
+                        href={googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={claseTarjetaContactoEnlace}
+                      >
+                        <span className={claseIconoContacto}>
+                          <IconoUbicacion />
+                        </span>
+                        <span className="min-w-0">
+                          <span className={claseEtiquetaContacto}>
+                            Ubicación
+                          </span>
+                          <span className={claseValorContacto}>
+                            Ver en Google Maps
+                          </span>
+                        </span>
+                      </a>
+                    )}
+
+                    {whatsappEnlace && (
+                      <a
+                        href={whatsappEnlace}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={claseTarjetaContactoEnlace}
+                      >
+                        <span className={claseIconoContacto}>
+                          <IconoWhatsApp />
+                        </span>
+                        <span className="min-w-0">
+                          <span className={claseEtiquetaContacto}>
+                            WhatsApp
+                          </span>
+                          <span
+                            className={`${claseValorContacto} font-mono tabular-nums`}
+                          >
+                            {whatsapp}
+                          </span>
+                        </span>
+                      </a>
                     )}
 
                     {telefonoEnlace && (
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-canvas/50">
-                          Teléfono
-                        </p>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                          <a
-                            href={telefonoEnlace}
-                            className="inline-flex min-h-10 items-center font-mono text-[15px] tabular-nums text-signal underline-offset-4 transition-colors hover:text-canvas hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
+                      <a
+                        href={telefonoEnlace}
+                        className={claseTarjetaContactoEnlace}
+                      >
+                        <span className={claseIconoContacto}>
+                          <IconoTelefono />
+                        </span>
+                        <span className="min-w-0">
+                          <span className={claseEtiquetaContacto}>
+                            Teléfono
+                          </span>
+                          <span
+                            className={`${claseValorContacto} font-mono tabular-nums`}
                           >
                             {telefono}
-                          </a>
-
-                          {whatsappEnlace && (
-                            <a
-                              href={whatsappEnlace}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-10 items-center rounded-lg border border-canvas/20 px-3 text-[13px] font-medium text-canvas/80 transition-colors hover:border-signal hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
-                            >
-                              WhatsApp
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                          </span>
+                        </span>
+                      </a>
                     )}
 
-                    {mapaEnlace && (
-                      <div>
-                        <a
-                          href={mapaEnlace}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-canvas/20 px-4 text-[13px] font-medium text-canvas/80 transition-colors hover:border-signal hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-carbon"
-                        >
-                          Cómo llegar
-                          <IconoFlecha />
-                        </a>
-                      </div>
+                    {instagramUrl && (
+                      <a
+                        href={instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={claseTarjetaContactoEnlace}
+                      >
+                        <span className={claseIconoContacto}>
+                          <IconoInstagram />
+                        </span>
+                        <span className="min-w-0">
+                          <span className={claseEtiquetaContacto}>
+                            Instagram
+                          </span>
+                          <span className={claseValorContacto}>
+                            {instagramUsuario}
+                          </span>
+                        </span>
+                      </a>
                     )}
                   </div>
                 ) : (
                   <div className="mt-8">
-                    <p className="max-w-md text-sm leading-relaxed text-canvas/60">
+                    <p className="max-w-md text-sm leading-relaxed text-canvas/80">
                       La reserva en línea es la vía más rápida para contactarnos.
                       Elige tu servicio y horario y te esperamos en la silla.
                     </p>
@@ -494,17 +708,32 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                   </div>
                 )}
 
-                <div className="mt-8 overflow-hidden rounded-2xl border border-canvas/10">
-                  <div className="relative aspect-[4/5]">
-                    <Image
-                      src="/images/interior-barberia.jpg"
-                      alt="Interior de la barbería con sillas y espejos"
-                      fill
-                      sizes="(min-width: 1024px) 45vw, 100vw"
-                      className="object-cover grayscale contrast-[1.05]"
-                    />
+                {googleMapsEmbedUrl ? (
+                  <div className="mt-6 overflow-hidden rounded-2xl border border-canvas/15 bg-canvas/[0.04]">
+                    <div className="relative aspect-[4/3] sm:aspect-video">
+                      <iframe
+                        src={googleMapsEmbedUrl}
+                        title={`Ubicación de ${negocio.nombre} en Google Maps`}
+                        loading="lazy"
+                        allowFullScreen
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        className="absolute inset-0 h-full w-full border-0"
+                      />
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="mt-8 overflow-hidden rounded-2xl border border-canvas/10">
+                    <div className="relative aspect-[4/5]">
+                      <Image
+                        src="/images/interior-barberia.jpg"
+                        alt="Interior de la barbería con sillas y espejos"
+                        fill
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                        className="object-cover grayscale contrast-[1.05]"
+                      />
+                    </div>
+                  </div>
+                )}
               </section>
             </div>
           </section>
@@ -521,7 +750,7 @@ export default async function PaginaInicio({ slug }: { slug: string }) {
                   {negocio.nombre}
                 </p>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-carbon/60">
-                  {direccion ?? "Reserva tu cita en línea."}
+                  {direccion || "Reserva tu cita en línea."}
                 </p>
               </div>
 

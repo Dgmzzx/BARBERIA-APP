@@ -26,8 +26,8 @@ export default function HorarioSemanal({ dias }: { dias: DiaHorario[] }) {
         return (
           <div
             key={fila.dia}
-            className={`grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-canvas/10 py-3 last:border-0 ${
-              esHoy ? "text-canvas" : "text-canvas/60"
+            className={`grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-canvas/15 py-3 last:border-0 ${
+              esHoy ? "text-canvas" : "text-canvas/80"
             }`}
           >
             <dt className="flex items-center gap-2 text-sm">
@@ -50,7 +50,7 @@ export default function HorarioSemanal({ dias }: { dias: DiaHorario[] }) {
                     className="whitespace-nowrap"
                   >
                     {indice > 0 && (
-                      <span className="pr-1.5 text-canvas/40" aria-hidden="true">
+                      <span className="pr-1.5 text-canvas/60" aria-hidden="true">
                         ·
                       </span>
                     )}

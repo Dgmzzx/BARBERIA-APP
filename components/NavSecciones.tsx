@@ -53,7 +53,7 @@ export default function NavSecciones({
   return (
     <nav
       aria-label="Secciones de la página"
-      className="hidden items-center gap-6 md:flex"
+      className="hidden items-center gap-4 md:flex lg:gap-6"
     >
       {enlaces.map((enlace) => {
         const esActivo = activo === enlace.href;

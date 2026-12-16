@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import PaginaInicio from "@/components/PaginaInicio";
+import { configuracionNegocio } from "@/lib/configuracion-negocio";
 import { obtenerNegocioConHorarios } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +21,14 @@ export async function generateMetadata({
 
   if (!negocio) return {};
 
+  const direccion = configuracionNegocio.direccion.trim();
+
   return {
     title: negocio.nombre,
     description:
       negocio.descripcion?.trim() ||
-      (negocio.direccion
-        ? `${negocio.nombre}, ${negocio.direccion}. Reserva tu cita en línea.`
+      (direccion
+        ? `${negocio.nombre}, ${direccion}. Reserva tu cita en línea.`
         : `Conoce ${negocio.nombre} y reserva tu cita en línea.`),
   };
 }

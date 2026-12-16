@@ -6,7 +6,7 @@ export default function LineaBarberia({
   return (
     <span
       aria-hidden="true"
-      className={`signal-line block h-1.5 rounded-full ${className}`}
+      className={`signal-line block h-1.5 rounded-full border border-carbon/20 ${className}`}
     />
   );
 }

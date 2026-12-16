@@ -38,7 +38,7 @@ La identidad se apoya en tres colores y sus tintes por opacidad. No se introduce
 
 - **60% blanco `#ffffff` (`canvas`):** fondo de la página, secciones claras, tarjetas y espacio negativo.
 - **30% negro `#111111` (`carbon`):** tipografía principal, fotografía en blanco y negro, banda de horario/contacto y footer.
-- **10% azul `#1591ea` (`signal`):** llamadas a la acción, indicador “en vivo”, próximo cupo, numeración, precios y anillos de foco.
+- **10% azul `#1591ea` (`signal`):** llamadas a la acción, indicador de disponibilidad, próximo cupo, numeración, precios y anillos de foco.
 
 ### Contraste
 
@@ -56,17 +56,20 @@ La identidad se apoya en tres colores y sus tintes por opacidad. No se introduce
 ## Layout
 
 - Contenedor máximo de 1152px con gutters de 16px en móvil y 24px en desktop.
-- La portada alterna ritmo: hero blanco, servicios blancos, banda negra de horario/contacto, footer blanco.
-- El hero es asimétrico en desktop (texto + foto con tarjeta en vivo superpuesta). En móvil, la tarjeta en vivo ocupa el lugar del visual principal y la foto pasa a la banda negra.
+- La portada alterna ritmo: hero blanco, “Cómo funciona”, servicios, “Tu barbero”, galería condicional, banda negra de horario/contacto, footer blanco.
+- El hero es asimétrico en desktop (texto con lista breve de servicios + foto con tarjeta de estado superpuesta) y está compactado para que título, CTA y tarjeta entren sin scroll en 1366×768 y 1920×880. En móvil, la tarjeta ocupa el lugar del visual principal y la foto pasa a la banda negra.
+- “Tu barbero” es una pieza única de dos columnas cuando hay foto configurada; sin foto muestra solo el nombre en tipografía display sobre carbón.
+- La galería y la sección de barbero se alimentan de archivos locales (`public/galeria` y `public/images`); si no hay imágenes, la galería se oculta y el barbero se muestra solo con su nombre.
+- Los datos de contacto públicos (WhatsApp, teléfono, dirección, Google Maps e Instagram) se editan en `lib/configuracion-negocio.ts`; los campos vacíos no se renderizan.
 - Anclas con `scroll-mt` para que el header sticky no tape los títulos.
 
 ## Componentes
 
 - **Botón primario:** fondo `signal`, texto `carbon`, radio 12px, altura mínima 44px, sombra azul suave al hover y `active:scale-[0.99]`.
 - **Botón secundario:** borde `carbon/15`, fondo transparente, texto `carbon`.
-- **Tarjeta en vivo:** borde `carbon`, barra superior azul, etiqueta mono “En vivo”, estado, próximo cupo y CTA. Es el elemento que demuestra que la agenda está activa.
-- **Menú de servicios:** filas numeradas, línea punteada entre nombre y precio, duración en mono y flecha que aparece al hover. Cada fila lleva a la reserva.
-- **Banda negra:** horario semanal con el día actual resaltado por un punto azul y texto blanco; contacto con enlaces a teléfono, WhatsApp y mapa.
+- **Tarjeta de disponibilidad:** borde `carbon`, barra superior azul, estado “Abierto ahora”/“Cerrado ahora” con punto indicador, próximo cupo y CTA. Es el elemento que demuestra que la agenda está activa.
+- **Menú de servicios:** filas numeradas, línea punteada entre nombre y precio en `RD$`, duración en mono y flecha que aparece al hover. Cada fila lleva a la reserva.
+- **Banda negra:** horario semanal con el día actual resaltado por un punto azul y texto blanco; texto secundario en `canvas/80` para mantener contraste; contacto en tarjetas con iconos (ubicación/Google Maps, WhatsApp, teléfono e Instagram) y mapa incrustado de Google Maps si `googleMapsEmbedUrl` está configurado (si no, se muestra la foto interior).
 - **Barra móvil:** CTA fija al hacer scroll, con estado y próximo cupo; respeta `safe-area-inset-bottom`.
 - **Login admin:** tarjeta blanca con borde `carbon/10` sobre canvas limpio, línea signal, campos claros con foco azul, botón signal con texto carbón y error en rojo semántico.
 - **Panel admin:** fondo de trabajo `carbon/[0.025]`, sidebar y tarjetas blancas con borde `carbon/10`, navegación activa `bg-signal/10` con icono signal, títulos Fraunces y horas/cifras en JetBrains Mono.
@@ -83,6 +86,7 @@ La identidad se apoya en tres colores y sus tintes por opacidad. No se introduce
 
 - Temporalmente se usan dos fotos de Pexels en blanco y negro (ver `public/images/CREDITOS.md`).
 - Deben reemplazarse por fotos reales del local y del equipo cuando estén disponibles.
+- La foto del barbero se configura en `lib/configuracion-negocio.ts` y se coloca en `public/images/`; la galería se lee automáticamente de `public/galeria/`.
 - Tratamiento: escala de grises, contraste leve, encuadre editorial y sin filtros de color que rompan la paleta.
 
 ## Accesibilidad

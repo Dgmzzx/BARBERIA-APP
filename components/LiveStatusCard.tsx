@@ -31,31 +31,7 @@ export default function LiveStatusCard({ slug }: { slug: string }) {
       <div className="h-1 w-full bg-signal" aria-hidden="true" />
 
       <div className="p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-carbon/60">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              {!consultando && !error && estado?.abierto && (
-                <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-70 motion-safe:animate-ping" />
-              )}
-              <span
-                className={`relative inline-flex h-2 w-2 rounded-full ${
-                  consultando || error
-                    ? "bg-carbon/25"
-                    : estado?.abierto
-                      ? "bg-signal"
-                      : "bg-carbon/35"
-                }`}
-              />
-            </span>
-            {error ? "Agenda" : "En vivo"}
-          </span>
-
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/60">
-            Reserva en línea
-          </span>
-        </div>
-
-        <div className="mt-4 min-h-[4.5rem]" aria-live="polite">
+        <div className="min-h-[4.5rem]" aria-live="polite">
           {consultando ? (
             <>
               <p className="font-display text-2xl leading-tight text-carbon">
@@ -76,8 +52,21 @@ export default function LiveStatusCard({ slug }: { slug: string }) {
             </>
           ) : (
             <>
-              <p className="font-display text-2xl leading-tight text-carbon">
-                {estado?.etiqueta ?? "Cerrado"}
+              <p className="flex items-center gap-2.5 font-display text-2xl leading-tight text-carbon">
+                <span
+                  className="relative flex h-2 w-2 shrink-0"
+                  aria-hidden="true"
+                >
+                  {estado?.abierto && (
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-70 motion-safe:animate-ping" />
+                  )}
+                  <span
+                    className={`relative inline-flex h-2 w-2 rounded-full ${
+                      estado?.abierto ? "bg-signal" : "bg-carbon/35"
+                    }`}
+                  />
+                </span>
+                <span>{estado?.etiqueta ?? "Cerrado"}</span>
               </p>
               <p className="mt-1 text-sm leading-relaxed text-carbon/60">
                 {estado?.detalle ?? "Consulta el horario del negocio."}

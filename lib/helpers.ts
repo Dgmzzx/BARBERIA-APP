@@ -110,6 +110,36 @@ export function urlWhatsApp(telefono: string, mensaje: string): string {
   return `https://wa.me/${telefonoInternacional(telefono)}?text=${encodeURIComponent(mensaje)}`;
 }
 
+export function formatearPrecioRD(precio: number | string): string {
+  const valor = typeof precio === "string" ? Number(precio) : precio;
+  if (!Number.isFinite(valor)) return "—";
+
+  const monto = new Intl.NumberFormat("es-DO", {
+    minimumFractionDigits: Number.isInteger(valor) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(valor);
+
+  return `RD$ ${monto}`;
+}
+
+export function normalizarUrlExterna(url: string): string | null {
+  const valor = url.trim();
+  if (!valor) return null;
+
+  const candidato = /^https?:\/\//i.test(valor)
+    ? valor
+    : `https://${valor}`;
+
+  try {
+    const parsed = new URL(candidato);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? parsed.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export function validarTelefono(telefono: string): boolean {
   const normalizado = normalizarTelefono(telefono);
   return /^\d{10}$/.test(normalizado);
